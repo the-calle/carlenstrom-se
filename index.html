@@ -45,6 +45,11 @@
     .theme-dot { appearance: none; width: 14px; height: 14px; flex: 0 0 14px; padding: 0; border: 0; border-radius: 50%; background: var(--swatch); cursor: pointer; transition: outline-color .2s ease; }
     .theme-dot[aria-pressed="true"] { outline: 1px solid var(--paper); outline-offset: 3px; }
     .theme-dot:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
+    .theme-divider { width: 1px; height: 18px; margin: 0 2px; background: rgba(255,247,240,.3); }
+    .music-toggle { display: inline-flex; align-items: center; gap: 7px; padding: 0 2px; color: rgba(255,247,240,.86); border: 0; background: none; font: inherit; font-size: 11px; cursor: pointer; white-space: nowrap; }
+    .music-toggle:hover { color: #fff; }
+    .music-toggle:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; border-radius: 4px; }
+    .music-icon { width: 12px; height: 12px; fill: currentColor; }
     .custom-picker { position: relative; }
     .custom-color { display: block; width: 14px; height: 14px; flex: 0 0 14px; padding: 0; border: 0; border-radius: 50%; background: conic-gradient(#ff4438, #ffae00, #e6f33b, #38d970, #21c7d9, #397bff, #a746e8, #ff4438); cursor: pointer; }
     .custom-color:focus-visible, .custom-color[aria-pressed="true"] { outline: 1px solid var(--paper); outline-offset: 3px; }
@@ -72,7 +77,6 @@
     </header>
     <main id="top">
       <section class="hero" aria-labelledby="headline">
-        <a class="eyebrow" href="https://soundcloud.com/carl-enstroem/testarossa" target="_blank" rel="noopener noreferrer">MEANWHILE</a>
         <h1 id="headline">Something is<br />shaping up</h1>
       </section>
     </main>
@@ -88,10 +92,33 @@
           <input id="color-hue" type="range" min="0" max="360" value="14" aria-label="Färgnyans" />
         </div>
       </div>
+      <span class="theme-divider" aria-hidden="true"></span>
+      <button class="music-toggle" id="music-toggle" type="button" aria-label="Spela Meanwhile" aria-pressed="false">
+        <svg class="music-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2c0-.5.55-.8.98-.54l7.1 4.3a.64.64 0 0 1 0 1.08l-7.1 4.3A.64.64 0 0 1 5 11.8z"/></svg>
+        <span id="music-label">Spela</span>
+      </button>
+      <iframe id="soundcloud-player" title="SoundCloud-musikspelare" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/carl-enstroem/testarossa&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&visual=false" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" tabindex="-1"></iframe>
     </div>
   </div>
   <script>
     (() => {
+      const musicButton = document.querySelector('#music-toggle');
+      const musicLabel = document.querySelector('#music-label');
+      const soundcloud = document.querySelector('#soundcloud-player');
+      let musicPlaying = false;
+      function soundcloudCommand(method) {
+        soundcloud.contentWindow?.postMessage(JSON.stringify({ method }), 'https://w.soundcloud.com');
+      }
+      musicButton.addEventListener('click', () => {
+        soundcloudCommand(musicPlaying ? 'pause' : 'play');
+        musicPlaying = !musicPlaying;
+        musicButton.setAttribute('aria-pressed', String(musicPlaying));
+        musicButton.setAttribute('aria-label', musicPlaying ? 'Pausa Meanwhile' : 'Spela Meanwhile');
+        musicLabel.textContent = musicPlaying ? 'Pausa' : 'Spela';
+        musicButton.querySelector('svg').innerHTML = musicPlaying
+          ? '<path d="M4 3h3v10H4zm5 0h3v10H9z"/>'
+          : '<path d="M5 3.2c0-.5.55-.8.98-.54l7.1 4.3a.64.64 0 0 1 0 1.08l-7.1 4.3A.64.64 0 0 1 5 11.8z"/>';
+      });
       const canvas = document.querySelector('#liquid');
       const ctx = canvas.getContext('2d', { alpha: false });
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -230,7 +257,7 @@
         lastFrame = now;
         frame++;
         const w = canvas.width, h = canvas.height, image = ctx.createImageData(w, h), data = image.data;
-        const t = reduce ? 0 : frame;
+        const t = reduce ? 0 : frame * 1.05;
         pointer.x += (pointer.tx - pointer.x) * .075; pointer.y += (pointer.ty - pointer.y) * .075;
         const px = pointer.x * scale, py = pointer.y * scale;
         const bx = blobs.map(b => (b.ox + Math.sin(t * b.speed + b.phase) * .028) * w);
