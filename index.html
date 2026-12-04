@@ -7,7 +7,7 @@
   <meta name="description" content="An independent creative studio making brands impossible to ignore." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Vampiro+One&display=swap" rel="stylesheet" />
   <title>thecalle</title>
   <style>
     :root { color-scheme: dark; --orange: #d9b995; --ink: #17110c; --paper: #fff3df; --liquid-rgb: 217, 185, 149; }
@@ -33,7 +33,7 @@
     .hero { width: min(840px, 100%); margin-top: -1vh; }
     .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: rgba(255,247,240,.78); text-transform: uppercase; letter-spacing: .19em; font-size: 10px; font-weight: 650; text-decoration: none; transition: color .2s ease; }
     .eyebrow:hover { color: #fff; }
-    h1 { margin: 25px auto 19px; max-width: 900px; color: #fff; font-family: "Kaushan Script", cursive; font-size: clamp(34px, 9.2vw, 138px); letter-spacing: .015em; line-height: .96; font-weight: 400; white-space: nowrap; }
+    h1 { margin: 25px auto 19px; max-width: 900px; color: #fff; font-family: "Vampiro One", cursive; font-size: clamp(34px, 9.2vw, 138px); letter-spacing: .015em; line-height: .96; font-weight: 400; white-space: nowrap; }
     h1 span { color: var(--orange); }
     .intro { max-width: 430px; margin: 0 auto; color: rgba(255,247,240,.74); font-size: clamp(14px, 1.5vw, 17px); line-height: 1.65; }
     .actions { display: flex; justify-content: center; align-items: center; gap: 23px; margin-top: 31px; }
@@ -47,6 +47,9 @@
     .theme-dot:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
     .theme-divider { width: 1px; height: 18px; margin: 0 2px; background: rgba(255,247,240,.3); }
     .music-toggle { display: inline-flex; align-items: center; gap: 7px; padding: 0 2px; color: rgba(255,247,240,.86); border: 0; background: none; font: inherit; font-size: 11px; cursor: pointer; white-space: nowrap; }
+    .music-label-window { width: 92px; overflow: hidden; text-align: left; mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%); }
+    #music-label { display: inline-block; padding-left: 100%; animation: music-marquee 11s linear infinite; }
+    @keyframes music-marquee { to { transform: translateX(-100%); } }
     .music-toggle:hover { color: #fff; }
     .music-toggle:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; border-radius: 4px; }
     .music-icon { width: 12px; height: 12px; fill: currentColor; }
@@ -95,7 +98,7 @@
       <span class="theme-divider" aria-hidden="true"></span>
       <button class="music-toggle" id="music-toggle" type="button" aria-label="Spela Meanwhile" aria-pressed="false">
         <svg class="music-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2c0-.5.55-.8.98-.54l7.1 4.3a.64.64 0 0 1 0 1.08l-7.1 4.3A.64.64 0 0 1 5 11.8z"/></svg>
-        <span id="music-label">Spela</span>
+        <span class="music-label-window" aria-hidden="true"><span id="music-label">thecalle - Testarossa</span></span>
       </button>
       <iframe id="soundcloud-player" title="SoundCloud-musikspelare" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/carl-enstroem/testarossa&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&visual=false" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" tabindex="-1"></iframe>
     </div>
@@ -109,12 +112,17 @@
       function soundcloudCommand(method) {
         soundcloud.contentWindow?.postMessage(JSON.stringify({ method }), 'https://w.soundcloud.com');
       }
+      window.addEventListener('message', event => {
+        if (event.origin !== 'https://w.soundcloud.com' || !musicPlaying) return;
+        let payload;
+        try { payload = typeof event.data === 'string' ? JSON.parse(event.data) : event.data; } catch { return; }
+        if (payload?.[0]?.event === 'finish' || payload?.event === 'finish') soundcloudCommand('play');
+      });
       musicButton.addEventListener('click', () => {
         soundcloudCommand(musicPlaying ? 'pause' : 'play');
         musicPlaying = !musicPlaying;
         musicButton.setAttribute('aria-pressed', String(musicPlaying));
         musicButton.setAttribute('aria-label', musicPlaying ? 'Pausa Meanwhile' : 'Spela Meanwhile');
-        musicLabel.textContent = musicPlaying ? 'Pausa' : 'Spela';
         musicButton.querySelector('svg').innerHTML = musicPlaying
           ? '<path d="M4 3h3v10H4zm5 0h3v10H9z"/>'
           : '<path d="M5 3.2c0-.5.55-.8.98-.54l7.1 4.3a.64.64 0 0 1 0 1.08l-7.1 4.3A.64.64 0 0 1 5 11.8z"/>';
