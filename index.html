@@ -7,7 +7,7 @@
   <meta name="description" content="An independent creative studio making brands impossible to ignore." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet" />
   <title>thecalle</title>
   <style>
     :root { color-scheme: dark; --orange: #d9b995; --ink: #17110c; --paper: #fff3df; --liquid-rgb: 217, 185, 149; }
@@ -33,7 +33,7 @@
     .hero { width: min(840px, 100%); margin-top: -1vh; }
     .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: rgba(255,247,240,.78); text-transform: uppercase; letter-spacing: .19em; font-size: 10px; font-weight: 650; text-decoration: none; transition: color .2s ease; }
     .eyebrow:hover { color: #fff; }
-    h1 { margin: 25px auto 19px; max-width: 840px; color: #fff; font-family: "Young Serif", Georgia, serif; font-size: clamp(30px, 8.6vw, 126px); letter-spacing: .015em; line-height: .96; font-weight: 400; white-space: nowrap; }
+    h1 { margin: 25px auto 19px; max-width: 900px; color: #fff; font-family: "Fraunces", Georgia, serif; font-size: clamp(34px, 9.2vw, 138px); letter-spacing: .015em; line-height: .96; font-weight: 700; white-space: nowrap; }
     h1 span { color: var(--orange); }
     .intro { max-width: 430px; margin: 0 auto; color: rgba(255,247,240,.74); font-size: clamp(14px, 1.5vw, 17px); line-height: 1.65; }
     .actions { display: flex; justify-content: center; align-items: center; gap: 23px; margin-top: 31px; }
@@ -210,6 +210,7 @@
       const clusters = Array.from({ length: 7 }, (_, i) => ({
         x: .12 + (i % 4) * .25, y: i < 4 ? .3 : .72, phase: Math.random() * 6.28
       }));
+      const headline = document.querySelector('#headline');
       const particles = Array.from({ length: 900 }, (_, i) => ({
         x: Math.random(), y: Math.random(), vx: 0, vy: 0,
         cluster: i % clusters.length, r: .35 + Math.random() * 1.25,
@@ -286,21 +287,21 @@
             const distance = Math.hypot(dx, dy) || 1;
             const repel = pointer.active ? Math.max(0, 1 - distance / 155) : 0;
             const release = Math.max(0, Math.min(1, (frame - 180) / 110));
-            const regroup = 1 - release;
             if (repel > 0) {
               const force = repel * repel * 1.9;
               p.vx += (dx / distance) * force;
               p.vy += (dy / distance) * force;
             }
             const flock = clusters[p.cluster];
-            const targetX = (flock.x + Math.sin(t * .006 + flock.phase) * .045) * width;
-            const targetY = (flock.y + Math.cos(t * .005 + flock.phase) * .06) * height;
-            p.vx += (targetX - x) * .00048 * regroup;
-            p.vy += (targetY - y) * .00048 * regroup;
-            // As the flocks dissolve, a gentle changing field keeps loose particles drifting freely.
-            p.vx += Math.sin(t * .009 * p.speed + p.phase) * release * .075;
-            p.vy += Math.cos(t * .008 * p.speed + p.phase * 1.4) * release * .075;
-            const drag = .94 + release * .045;
+            const rect = headline.getBoundingClientRect();
+            const columns = 7, col = p.cluster % columns, row = Math.floor(p.cluster / columns);
+            const targetX = rect.left + rect.width * (.08 + col * .14) + Math.sin(t * .006 + flock.phase) * 10;
+            const targetY = rect.top + rect.height * (.22 + row * .56) + Math.cos(t * .005 + flock.phase) * 12;
+            // Draw motes into a loose magnetic halo behind the headline, with occasional outward drift.
+            const cohesion = 1 - release * .28;
+            p.vx += (targetX - x) * .00042 * cohesion + Math.sin(t * .009 * p.speed + p.phase) * release * .045;
+            p.vy += (targetY - y) * .00042 * cohesion + Math.cos(t * .008 * p.speed + p.phase * 1.4) * release * .045;
+            const drag = .92 + release * .055;
             p.vx = Math.max(-7, Math.min(7, p.vx * drag));
             p.vy = Math.max(-7, Math.min(7, p.vy * drag));
             p.x += p.vx / width;
