@@ -3,21 +3,22 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#080605" />
+  <meta name="theme-color" content="#160c0b" />
   <meta name="description" content="An independent creative studio making brands impossible to ignore." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap" rel="stylesheet" />
   <title>thecalle</title>
   <style>
-    :root { color-scheme: dark; --orange: #d9b995; --ink: #17110c; --paper: #fff3df; --liquid-rgb: 217, 185, 149; }
+    :root { color-scheme: dark; --orange: #f06b4e; --ink: #160c0b; --paper: #fff7f4; --liquid-rgb: 240, 107, 78; }
     * { box-sizing: border-box; }
     html, body { width: 100%; min-height: 100%; margin: 0; }
     body { background: var(--ink); color: var(--paper); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; overflow: hidden; }
-    .scene { position: relative; isolation: isolate; min-height: 100svh; overflow: hidden; background: radial-gradient(ellipse at 50% 50%, #35281d 0, #21180f 45%, #100c08 100%); }
-    #liquid { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; filter: blur(1.6px) saturate(1.08); transform: scale(1.012); }
-    .scene::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at center, transparent 20%, rgba(0,0,0,.24) 72%, rgba(0,0,0,.78) 120%), linear-gradient(90deg, rgba(0,0,0,.28), transparent 35% 65%, rgba(0,0,0,.25)); }
-    .grain { position: absolute; inset: -50%; z-index: -1; pointer-events: none; opacity: .14; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E"); transform: translateZ(0); }
+    .scene { position: relative; isolation: isolate; min-height: 100svh; overflow: hidden; background: #101514; }
+    #liquid { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; filter: blur(.45px) saturate(1.08); transform: scale(1.004); }
+    .scene::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at center, transparent 38%, rgba(0,0,0,.08) 78%, rgba(0,0,0,.28) 130%), linear-gradient(90deg, rgba(0,0,0,.08), transparent 35% 65%, rgba(0,0,0,.08)); }
+    .scene::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .035; background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.16) 4px); mix-blend-mode: screen; }
+    .grain { position: absolute; inset: -50%; z-index: -1; pointer-events: none; opacity: .03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E"); transform: translateZ(0); }
     header { position: absolute; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 30px clamp(22px, 5vw, 76px); z-index: 2; }
     .wordmark { display: inline-flex; gap: 10px; align-items: center; color: var(--paper); text-decoration: none; font-size: 15px; letter-spacing: -.04em; font-weight: 720; }
     .mark { width: 23px; height: 23px; display: block; position: relative; }
@@ -29,19 +30,22 @@
     nav a:hover { color: white; }
     nav .contact { color: var(--paper); border: 1px solid rgba(255,247,240,.4); border-radius: 999px; padding: 11px 17px; }
     nav .contact:hover { color: var(--ink); background: var(--paper); }
-    main { min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 112px 24px 96px; }
+    main { min-height: 100svh; display: grid; place-items: center start; text-align: center; padding: 112px clamp(24px, 8vw, 120px) 96px; }
     .hero { width: min(840px, 100%); margin-top: -1vh; }
     .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: rgba(255,247,240,.78); text-transform: uppercase; letter-spacing: .19em; font-size: 10px; font-weight: 650; text-decoration: none; transition: color .2s ease; }
     .eyebrow:hover { color: #fff; }
-    h1 { width: 100%; margin: 25px auto 19px; max-width: 900px; color: #fff; font-family: "Young Serif", Georgia, serif; font-size: clamp(34px, 9.2vw, 138px); letter-spacing: .015em; line-height: .96; font-weight: 400; text-align: center; white-space: nowrap; }
-    h1 span { color: var(--orange); }
+    h1 { width: 100%; margin: 25px 0 19px; max-width: 900px; color: #fff; font-family: "Orbitron", sans-serif; font-size: clamp(34px, 9.2vw, 138px); letter-spacing: .015em; line-height: 1.08; font-weight: 700; text-align: left; white-space: nowrap; }
+    .headline-line { display: inline-block; animation: headline-reveal 850ms cubic-bezier(.2,.8,.2,1) both; }
+    .headline-accent { color: #fff; background: linear-gradient(108deg, #f8fbff 0%, #aeb8c5 18%, #fff 34%, rgba(var(--liquid-rgb),.95) 48%, #fff 57%, #8f9eae 75%, #f9fbff 100%); background-size: 250% 100%; background-position: 0 50%; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 22px rgba(var(--liquid-rgb),.18); animation: headline-reveal 850ms cubic-bezier(.2,.8,.2,1) 120ms both, headline-sheen 1.3s ease-out 120ms both; }
+    @keyframes headline-reveal { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes headline-sheen { from { background-position: 100% 50%; } to { background-position: 0 50%; } }
     .intro { max-width: 430px; margin: 0 auto; color: rgba(255,247,240,.74); font-size: clamp(14px, 1.5vw, 17px); line-height: 1.65; }
     .actions { display: flex; justify-content: center; align-items: center; gap: 23px; margin-top: 31px; }
     .button { display: inline-flex; align-items: center; gap: 14px; padding: 14px 19px; background: var(--orange); color: #1b0904; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 700; transition: transform .2s ease, background .2s ease; }
     .button:hover { transform: translateY(-2px); background: #ff7047; }
     .button .arrow { font-size: 17px; line-height: 10px; }
     .work-link { color: var(--paper); font-size: 13px; text-decoration: none; border-bottom: 1px solid rgba(255,247,240,.4); padding-bottom: 4px; }
-    .theme-picker { position: absolute; z-index: 3; left: 50%; bottom: 25px; transform: translateX(-50%); display: flex; gap: 12px; align-items: center; padding: 11px 14px; border: 0; border-radius: 999px; background: rgba(8,6,5,.5); backdrop-filter: blur(12px); }
+    .theme-picker { position: absolute; z-index: 3; left: 50%; bottom: 25px; transform: translateX(-50%); display: flex; gap: 12px; align-items: center; padding: 11px 14px; border: 0; border-radius: 999px; background: rgba(255,255,255,.2); backdrop-filter: blur(12px); }
     .theme-dot { appearance: none; width: 14px; height: 14px; flex: 0 0 14px; padding: 0; border: 0; border-radius: 50%; background: var(--swatch); cursor: pointer; transition: outline-color .2s ease; }
     .theme-dot[aria-pressed="true"] { outline: 1px solid var(--paper); outline-offset: 3px; }
     .theme-dot:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
@@ -69,7 +73,10 @@
     #color-hue::-moz-range-thumb { width: 11px; height: 11px; border: 2px solid white; border-radius: 50%; background: #222; }
     #color-hue:focus-visible { outline: 2px solid white; outline-offset: 4px; }
     @media (max-width: 600px) { header { padding-top: 22px; } nav a:not(.contact) { display: none; } nav .contact { padding: 10px 14px; } main { padding: 80px 20px; } .intro { max-width: 330px; } .theme-picker { bottom: 19px; } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .headline-line, .headline-accent { animation: none; opacity: 1; transform: none; }
+    }
   </style>
 </head>
 <body>
@@ -80,14 +87,14 @@
     </header>
     <main id="top">
       <section class="hero" aria-labelledby="headline">
-        <h1 id="headline">Something is<br />shaping up</h1>
+        <h1 id="headline"><span class="headline-line">Something is</span><br /><span class="headline-line headline-accent">shaping up</span></h1>
       </section>
     </main>
     <div class="theme-picker" role="group" aria-label="Välj bakgrundsfärg">
-      <button class="theme-dot" type="button" style="--swatch:#5741b8" data-theme="blue" aria-label="Space-blue" aria-pressed="false"></button>
-      <button class="theme-dot" type="button" style="--swatch:#caff00" data-theme="neon" aria-label="Radioaktiv-grön" aria-pressed="false"></button>
-      <button class="theme-dot" type="button" style="--swatch:#d9b995" data-theme="beige" aria-label="Warm-beige" aria-pressed="true"></button>
-      <button class="theme-dot" type="button" style="--swatch:#ff5929" data-theme="orange" aria-label="Orange (main)" aria-pressed="false"></button>
+      <button class="theme-dot" type="button" style="--swatch:#465bff" data-theme="cobalt" aria-label="Electric cobalt" aria-pressed="false"></button>
+      <button class="theme-dot" type="button" style="--swatch:#c7f464" data-theme="chartreuse" aria-label="Acid chartreuse" aria-pressed="false"></button>
+      <button class="theme-dot" type="button" style="--swatch:#f06b4e" data-theme="coral" aria-label="Coral terracotta" aria-pressed="true"></button>
+      <button class="theme-dot" type="button" style="--swatch:#c7d9e8" data-theme="ice" aria-label="Icy silver blue" aria-pressed="false"></button>
       <div class="custom-picker">
         <button class="custom-color" id="custom-color-trigger" type="button" aria-label="Välj egen bakgrundsfärg" aria-haspopup="dialog" aria-expanded="false" aria-pressed="false" title="Välj egen färg"></button>
         <div class="color-popover" id="color-popover" role="dialog" aria-label="Välj egen färg" hidden>
@@ -128,13 +135,105 @@
           : '<path d="M5 3.2c0-.5.55-.8.98-.54l7.1 4.3a.64.64 0 0 1 0 1.08l-7.1 4.3A.64.64 0 0 1 5 11.8z"/>';
       });
       const canvas = document.querySelector('#liquid');
-      const ctx = canvas.getContext('2d', { alpha: false });
+      const gl = canvas.getContext('webgl', { alpha: false, antialias: false });
+      const ctx = gl ? null : canvas.getContext('2d', { alpha: false });
+      const renderCanvas = gl ? null : document.createElement('canvas');
+      const renderCtx = renderCanvas?.getContext('2d', { alpha: false }) ?? null;
+      let renderImage;
+      let shaderProgram = null, shaderPosition = -1, shaderUniforms = null;
+      if (gl) {
+        const precision = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT).precision ? 'highp' : 'mediump';
+        const vertexSource = 'attribute vec2 a_position; void main(){ gl_Position=vec4(a_position,0.0,1.0); }';
+        const fragmentSource = `
+          precision ${precision} float;
+          uniform vec2 u_resolution;
+          uniform float u_time;
+          uniform vec3 u_theme;
+          uniform vec3 u_dark;
+          uniform vec3 u_chrome;
+          uniform vec3 u_sheenA;
+          uniform vec3 u_sheenB;
+          uniform vec3 u_sheenC;
+          void main() {
+            float unit = min(u_resolution.x, u_resolution.y);
+            float px = gl_FragCoord.x / unit;
+            float py = gl_FragCoord.y / unit;
+            float flowX = px + sin(py * 8.5 + px * 4.2 - u_time) * 0.35;
+            float flowY = py + cos(px * 7.1 + py * 4.7 + u_time * 0.8) * 0.34;
+            float wave = sin(flowX * 10.4 + flowY * 7.2 + (flowX - flowY) * 2.6 + u_time * 0.1);
+            float oilShape = smoothstep(0.0, 1.0, clamp((wave + 0.16) * 2.2, 0.0, 1.0));
+            float sheenPhase = smoothstep(0.0, 1.0, clamp((wave + 1.0) * 0.5, 0.0, 1.0));
+            float colorShift = sheenPhase < 0.5 ? sheenPhase * 2.0 : (sheenPhase - 0.5) * 2.0;
+            vec3 firstSheen = sheenPhase < 0.5 ? u_sheenA : u_sheenB;
+            vec3 secondSheen = sheenPhase < 0.5 ? u_sheenB : u_sheenC;
+            vec3 film = mix(firstSheen, secondSheen, colorShift) * 0.28 + u_theme * 0.72;
+            float filmAmount = 0.3 + oilShape * 0.36;
+            float boundaryDistance = abs(wave + 0.12 - 0.13);
+            float chromeBand = max(0.0, 1.0 - boundaryDistance * 20.0) * 0.24;
+            float chromeHighlight = max(0.0, 1.0 - boundaryDistance * 65.0) * 0.4;
+            float darkRim = max(0.0, 1.0 - abs(boundaryDistance - 0.021) * 55.0) * 0.14;
+            float chromaticRim = max(0.0, 1.0 - abs(boundaryDistance - 0.04) * 30.0) * 0.56;
+            float themeRim = max(0.0, 1.0 - abs(boundaryDistance - 0.065) * 24.0) * 0.24;
+            vec3 result = mix(u_dark, film, filmAmount);
+            result = mix(result, u_chrome, chromeBand);
+            result += (vec3(250.0, 253.0, 255.0) / 255.0 - result) * chromeHighlight;
+            result = mix(result, u_dark, darkRim);
+            result = mix(result, film, chromaticRim);
+            result = mix(result, u_theme, themeRim);
+            gl_FragColor = vec4(clamp(result, 0.0, 1.0), 1.0);
+          }
+        `;
+        function compileShader(type, source) {
+          const shader = gl.createShader(type);
+          gl.shaderSource(shader, source);
+          gl.compileShader(shader);
+          if (gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
+          console.error('Background shader compilation failed:', gl.getShaderInfoLog(shader));
+          gl.deleteShader(shader);
+          return null;
+        }
+        const vertexShader = compileShader(gl.VERTEX_SHADER, vertexSource);
+        const fragmentShader = compileShader(gl.FRAGMENT_SHADER, fragmentSource);
+        if (vertexShader && fragmentShader) {
+          shaderProgram = gl.createProgram();
+          gl.attachShader(shaderProgram, vertexShader);
+          gl.attachShader(shaderProgram, fragmentShader);
+          gl.linkProgram(shaderProgram);
+          if (!gl.getProgramParameter(shaderProgram, gl.LINK_STATUS)) {
+            console.error('Background shader linking failed:', gl.getProgramInfoLog(shaderProgram));
+            gl.deleteProgram(shaderProgram);
+            shaderProgram = null;
+          }
+          gl.deleteShader(vertexShader);
+          gl.deleteShader(fragmentShader);
+        }
+        if (shaderProgram) {
+          const buffer = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+          shaderPosition = gl.getAttribLocation(shaderProgram, 'a_position');
+          gl.enableVertexAttribArray(shaderPosition);
+          gl.vertexAttribPointer(shaderPosition, 2, gl.FLOAT, false, 0, 0);
+          shaderUniforms = {
+            resolution: gl.getUniformLocation(shaderProgram, 'u_resolution'),
+            time: gl.getUniformLocation(shaderProgram, 'u_time'),
+            theme: gl.getUniformLocation(shaderProgram, 'u_theme'),
+            dark: gl.getUniformLocation(shaderProgram, 'u_dark'),
+            chrome: gl.getUniformLocation(shaderProgram, 'u_chrome'),
+            sheenA: gl.getUniformLocation(shaderProgram, 'u_sheenA'),
+            sheenB: gl.getUniformLocation(shaderProgram, 'u_sheenB'),
+            sheenC: gl.getUniformLocation(shaderProgram, 'u_sheenC')
+          };
+        } else {
+          canvas.style.display = 'none';
+        }
+      }
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const themes = {
-        orange: { ink: '#080605', paper: '#fff7f0', rgb: '255, 89, 41' },
-        neon: { ink: '#111500', paper: '#f7ffe2', rgb: '202, 255, 0' },
-        blue: { ink: '#090617', paper: '#f1ecff', rgb: '87, 65, 184' },
-        beige: { ink: '#17110c', paper: '#fff3df', rgb: '217, 185, 149' }
+        cobalt: { ink: '#090b20', paper: '#f1f2ff', rgb: '70, 91, 255' },
+        chartreuse: { ink: '#10140a', paper: '#f5ffe8', rgb: '199, 244, 100' },
+        coral: { ink: '#160c0b', paper: '#fff7f4', rgb: '240, 107, 78' },
+        ice: { ink: '#0c1218', paper: '#f2f8fc', rgb: '199, 217, 232' }
       };
       const customTrigger = document.querySelector('#custom-color-trigger');
       const colorPopover = document.querySelector('#color-popover');
@@ -234,132 +333,144 @@
         document.querySelectorAll('.theme-dot').forEach(dot => dot.setAttribute('aria-pressed', String(dot === button)));
         customTrigger.setAttribute('aria-pressed', 'false');
       }));
-      let width = 0, height = 0, scale = 1, frame = 0, lastFrame = 0;
-      const pointer = { x: -1000, y: -1000, tx: -1000, ty: -1000, active: false };
-      const blobs = Array.from({ length: 16 }, (_, i) => ({
-        x: .5 + (Math.random() - .5) * 1.1, y: .5 + (Math.random() - .5) * 1.2,
-        ox: .5 + (Math.random() - .5) * 1.1, oy: .5 + (Math.random() - .5) * 1.2,
-        r: .045 + Math.random() * .12, phase: Math.random() * 6.28, speed: .0003 + Math.random() * .0007,
-        orange: i % 4 !== 0
-      }));
-      const clusters = Array.from({ length: 7 }, (_, i) => ({
-        x: .12 + (i % 4) * .25, y: i < 4 ? .3 : .72, phase: Math.random() * 6.28
-      }));
-      const headline = document.querySelector('#headline');
-      const particles = Array.from({ length: 900 }, (_, i) => ({
-        x: Math.random(), y: Math.random(), vx: 0, vy: 0,
-        cluster: i % clusters.length, r: .35 + Math.random() * 1.25,
-        phase: Math.random() * 6.28, speed: .2 + Math.random() * .8,
-        drift: 2 + Math.random() * 17, hot: i % 5 !== 0
-      }));
+      let width = 0, height = 0, renderWidth = 0, renderHeight = 0, lastFrame = 0;
+      let xSinFlow, xCosFlow, xSinCross, xCosCross, ySinFlow, yCosFlow, ySinCross, yCosCross;
       function resize() {
-        const dpr = Math.min(devicePixelRatio || 1, 1.25);
         width = innerWidth; height = innerHeight;
-        scale = Math.min(.5, 900 / width, 650 / height);
-        canvas.width = Math.round(width * scale * dpr); canvas.height = Math.round(height * scale * dpr);
+        const outputScale = Math.min(devicePixelRatio || 1, 1.5, 1200 / width, 900 / height);
+        canvas.width = Math.round(width * outputScale); canvas.height = Math.round(height * outputScale);
         canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        if (gl) {
+          gl.viewport(0, 0, canvas.width, canvas.height);
+        } else {
+          const renderScale = Math.min(1, 760 / width, 570 / height);
+          renderWidth = Math.max(1, Math.round(width * renderScale));
+          renderHeight = Math.max(1, Math.round(height * renderScale));
+          renderCanvas.width = renderWidth; renderCanvas.height = renderHeight;
+          renderImage = renderCtx.createImageData(renderWidth, renderHeight);
+          xSinFlow = new Float32Array(renderWidth); xCosFlow = new Float32Array(renderWidth);
+          xSinCross = new Float32Array(renderWidth); xCosCross = new Float32Array(renderWidth);
+          ySinFlow = new Float32Array(renderHeight); yCosFlow = new Float32Array(renderHeight);
+          ySinCross = new Float32Array(renderHeight); yCosCross = new Float32Array(renderHeight);
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+        }
       }
       function draw(now = 0) {
-        if (!reduce && now - lastFrame < 33) { requestAnimationFrame(draw); return; }
+        const frameInterval = gl ? 33 : 40;
+        if (!reduce && now - lastFrame < frameInterval) { requestAnimationFrame(draw); return; }
         lastFrame = now;
-        frame++;
-        const w = canvas.width, h = canvas.height, image = ctx.createImageData(w, h), data = image.data;
-        const t = reduce ? 0 : frame * 1.05;
-        pointer.x += (pointer.tx - pointer.x) * .075; pointer.y += (pointer.ty - pointer.y) * .075;
-        const px = pointer.x * scale, py = pointer.y * scale;
-        const bx = blobs.map(b => (b.ox + Math.sin(t * b.speed + b.phase) * .028) * w);
-        const by = blobs.map(b => (b.oy + Math.cos(t * b.speed * .8 + b.phase) * .035) * h);
-        const rr = blobs.map(b => b.r * Math.min(w, h));
-        const minRadius = Math.min(...rr);
+        const time = reduce ? 0 : now * .00048;
         const color = getComputedStyle(document.documentElement).getPropertyValue('--liquid-rgb').split(',').map(Number);
-        const cell = 2;
-        for (let y = 0; y < h; y += cell) for (let x = 0; x < w; x += cell) {
-          let field = 0, warmth = 0, closest = 1e9;
-          let sampleX = x, sampleY = y;
-          if (pointer.active) {
-            const pdx = x - px, pdy = y - py, pd = pdx * pdx + pdy * pdy;
-            const influence = Math.exp(-pd / (w * w * .018));
-            sampleX -= pdx * influence * .16; sampleY -= pdy * influence * .16;
-          }
-          for (let i = 0; i < blobs.length; i++) {
-            const dx = sampleX - bx[i], dy = sampleY - by[i];
-            const d = dx * dx + dy * dy + 1;
-            if (d < closest) closest = d;
-            const value = rr[i] * rr[i] / d;
-            field += value; if (blobs[i].orange) warmth += value;
-          }
-          const edge = Math.max(0, Math.min(1, (field - .68) * 2.8));
-          const glow = Math.max(0, Math.min(1, (field - .38) * .28));
-          const heat = Math.max(0, Math.min(1, warmth / (field || 1)));
-          // Thin, shifting spectral bands make the fluid feel like oily, glossy slime.
-          const bands = Math.pow(Math.max(0, Math.cos(field * 8.5 + t * .018)), 18) * edge;
-          const glint = Math.pow(Math.max(0, 1 - Math.abs(Math.sqrt(closest) - minRadius * .72) / 5), 7) * edge;
-          const o = (y * w + x) * 4;
-          const liquid = edge * heat;
-          data[o] = 3 + glow * 25 + liquid * color[0] + bands * color[0] * .16 + glint * 105;
-          data[o + 1] = 2 + glow * 8 + liquid * color[1] + bands * color[1] * .2 + glint * 70;
-          data[o + 2] = 3 + glow * 5 + liquid * color[2] + bands * color[2] * .22 + glint * 48;
-          data[o + 3] = 255;
-          for (let yy = 0; yy < cell && y + yy < h; yy++) for (let xx = 0; xx < cell && x + xx < w; xx++) {
-            const q = ((y + yy) * w + x + xx) * 4;
-            if (q !== o) { data[q] = data[o]; data[q + 1] = data[o + 1]; data[q + 2] = data[o + 2]; data[q + 3] = 255; }
-          }
+        const dark = color.map(channel => Math.round(channel * .18 + 4));
+        const darkRed = dark[0], darkGreen = dark[1], darkBlue = dark[2];
+        const baseRed = color[0], baseGreen = color[1], baseBlue = color[2];
+        const chromeRed = Math.round(238 * .88 + baseRed * .12);
+        const chromeGreen = Math.round(241 * .88 + baseGreen * .12);
+        const chromeBlue = Math.round(246 * .88 + baseBlue * .12);
+        const [red, green, blue] = color.map(channel => channel / 255);
+        const maximum = Math.max(red, green, blue), minimum = Math.min(red, green, blue);
+        const delta = maximum - minimum;
+        const hue = delta === 0 ? 0 : maximum === red
+          ? 60 * (((green - blue) / delta) % 6)
+          : maximum === green ? 60 * ((blue - red) / delta + 2)
+            : 60 * ((red - green) / delta + 4);
+        function spectralColor(offset) {
+          const section = ((hue + offset + 360) % 360) / 60;
+          const chroma = .62, secondary = chroma * (1 - Math.abs(section % 2 - 1));
+          const channels = section < 1 ? [chroma, secondary, 0] : section < 2 ? [secondary, chroma, 0]
+            : section < 3 ? [0, chroma, secondary] : section < 4 ? [0, secondary, chroma]
+              : section < 5 ? [secondary, 0, chroma] : [chroma, 0, secondary];
+          return channels.map(channel => Math.round((channel + .28) * 255));
         }
-        ctx.putImageData(image, 0, 0);
-        // Fine luminous motes give the liquid field a particulate, almost magnetic texture.
-        const particleColor = '#FF0000';
-        ctx.save();
-        ctx.setTransform(w / width, 0, 0, h / height, 0, 0);
-        ctx.globalCompositeOperation = 'screen';
-        for (const p of particles) {
-          const driftX = reduce ? 0 : Math.sin(t * .012 * p.speed + p.phase) * p.drift;
-          const driftY = reduce ? 0 : Math.cos(t * .01 * p.speed + p.phase * 1.7) * p.drift;
-          let x = p.x * width, y = p.y * height;
-          if (!reduce) {
-            // Pointer repulsion sends motes flying; cohesion pulls them back into their flock.
-            const dx = x - pointer.x, dy = y - pointer.y;
-            const distance = Math.hypot(dx, dy) || 1;
-            const repel = pointer.active ? Math.max(0, 1 - distance / 155) : 0;
-            const release = Math.max(0, Math.min(1, (frame - 180) / 110));
-            if (repel > 0) {
-              const force = repel * repel * 1.9;
-              p.vx += (dx / distance) * force;
-              p.vy += (dy / distance) * force;
+        const sheenA = spectralColor(58), sheenB = spectralColor(-42), sheenC = spectralColor(178);
+        const sheenARed = sheenA[0], sheenAGreen = sheenA[1], sheenABlue = sheenA[2];
+        const sheenBRed = sheenB[0], sheenBGreen = sheenB[1], sheenBBlue = sheenB[2];
+        const sheenCRed = sheenC[0], sheenCGreen = sheenC[1], sheenCBlue = sheenC[2];
+        if (gl && shaderProgram) {
+          gl.useProgram(shaderProgram);
+          gl.uniform2f(shaderUniforms.resolution, canvas.width, canvas.height);
+          gl.uniform1f(shaderUniforms.time, time);
+          gl.uniform3f(shaderUniforms.theme, red, green, blue);
+          gl.uniform3f(shaderUniforms.dark, darkRed / 255, darkGreen / 255, darkBlue / 255);
+          gl.uniform3f(shaderUniforms.chrome, chromeRed / 255, chromeGreen / 255, chromeBlue / 255);
+          gl.uniform3f(shaderUniforms.sheenA, sheenARed / 255, sheenAGreen / 255, sheenABlue / 255);
+          gl.uniform3f(shaderUniforms.sheenB, sheenBRed / 255, sheenBGreen / 255, sheenBBlue / 255);
+          gl.uniform3f(shaderUniforms.sheenC, sheenCRed / 255, sheenCGreen / 255, sheenCBlue / 255);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        } else if (ctx) {
+          const w = renderWidth, h = renderHeight, data = renderImage.data;
+          const smooth = value => {
+            const x = Math.max(0, Math.min(1, value));
+            return x * x * (3 - 2 * x);
+          };
+          const unit = Math.min(w, h);
+          for (let x = 0; x < w; x++) {
+            const px = x / unit, flowPhase = px * 4.2 - time, crossPhase = px * 7.1;
+            xSinFlow[x] = Math.sin(flowPhase); xCosFlow[x] = Math.cos(flowPhase);
+            xSinCross[x] = Math.sin(crossPhase); xCosCross[x] = Math.cos(crossPhase);
+          }
+          for (let y = 0; y < h; y++) {
+            const py = y / unit, flowPhase = py * 8.5, crossPhase = py * 4.7 + time * .8;
+            ySinFlow[y] = Math.sin(flowPhase); yCosFlow[y] = Math.cos(flowPhase);
+            ySinCross[y] = Math.sin(crossPhase); yCosCross[y] = Math.cos(crossPhase);
+          }
+          for (let y = 0; y < h; y++) {
+            const py = y / unit;
+            for (let x = 0; x < w; x++) {
+              const px = x / unit;
+              const flowX = px + (ySinFlow[y] * xCosFlow[x] + yCosFlow[y] * xSinFlow[x]) * .35;
+              const flowY = py + (xCosCross[x] * yCosCross[y] - xSinCross[x] * ySinCross[y]) * .34;
+              const wave = Math.sin(flowX * 10.4 + flowY * 7.2 + (flowX - flowY) * 2.6 + time * .1);
+              const oilShape = smooth((wave + .16) * 2.2);
+              const sheenPhase = smooth((wave + 1) * .5);
+              const colorShift = sheenPhase < .5 ? sheenPhase * 2 : (sheenPhase - .5) * 2;
+              const firstRed = sheenPhase < .5 ? sheenARed : sheenBRed;
+              const firstGreen = sheenPhase < .5 ? sheenAGreen : sheenBGreen;
+              const firstBlue = sheenPhase < .5 ? sheenABlue : sheenBBlue;
+              const secondRed = sheenPhase < .5 ? sheenBRed : sheenCRed;
+              const secondGreen = sheenPhase < .5 ? sheenBGreen : sheenCGreen;
+              const secondBlue = sheenPhase < .5 ? sheenBBlue : sheenCBlue;
+              const filmRed = (firstRed * (1 - colorShift) + secondRed * colorShift) * .28 + baseRed * .72;
+              const filmGreen = (firstGreen * (1 - colorShift) + secondGreen * colorShift) * .28 + baseGreen * .72;
+              const filmBlue = (firstBlue * (1 - colorShift) + secondBlue * colorShift) * .28 + baseBlue * .72;
+              const filmAmount = .3 + oilShape * .36;
+              const boundaryDistance = Math.abs(wave + .12 - .13);
+              const chromeBand = Math.max(0, 1 - boundaryDistance * 20) * .24;
+              const chromeHighlight = Math.max(0, 1 - boundaryDistance * 65) * .4;
+              const darkRim = Math.max(0, 1 - Math.abs(boundaryDistance - .021) * 55) * .14;
+              const chromaticRim = Math.max(0, 1 - Math.abs(boundaryDistance - .04) * 30) * .56;
+              const themeRim = Math.max(0, 1 - Math.abs(boundaryDistance - .065) * 24) * .24;
+              let outRed = darkRed * (1 - filmAmount) + filmRed * filmAmount;
+              let outGreen = darkGreen * (1 - filmAmount) + filmGreen * filmAmount;
+              let outBlue = darkBlue * (1 - filmAmount) + filmBlue * filmAmount;
+              outRed = outRed * (1 - chromeBand) + chromeRed * chromeBand;
+              outGreen = outGreen * (1 - chromeBand) + chromeGreen * chromeBand;
+              outBlue = outBlue * (1 - chromeBand) + chromeBlue * chromeBand;
+              outRed += (250 - outRed) * chromeHighlight; outGreen += (253 - outGreen) * chromeHighlight; outBlue += (255 - outBlue) * chromeHighlight;
+              outRed = outRed * (1 - darkRim) + darkRed * darkRim;
+              outGreen = outGreen * (1 - darkRim) + darkGreen * darkRim;
+              outBlue = outBlue * (1 - darkRim) + darkBlue * darkRim;
+              outRed = outRed * (1 - chromaticRim) + filmRed * chromaticRim;
+              outGreen = outGreen * (1 - chromaticRim) + filmGreen * chromaticRim;
+              outBlue = outBlue * (1 - chromaticRim) + filmBlue * chromaticRim;
+              outRed = Math.round(outRed * (1 - themeRim) + baseRed * themeRim);
+              outGreen = Math.round(outGreen * (1 - themeRim) + baseGreen * themeRim);
+              outBlue = Math.round(outBlue * (1 - themeRim) + baseBlue * themeRim);
+              const pixel = (y * w + x) * 4;
+              data[pixel] = outRed;
+              data[pixel + 1] = outGreen;
+              data[pixel + 2] = outBlue;
+              data[pixel + 3] = 255;
             }
-            const flock = clusters[p.cluster];
-            const rect = headline.getBoundingClientRect();
-            const columns = 7, col = p.cluster % columns, row = Math.floor(p.cluster / columns);
-            const targetX = rect.left + rect.width * (.08 + col * .14) + Math.sin(t * .006 + flock.phase) * 10;
-            const targetY = rect.top + rect.height * (.22 + row * .56) + Math.cos(t * .005 + flock.phase) * 12;
-            // Draw motes into a loose magnetic halo behind the headline, with occasional outward drift.
-            const cohesion = 1 - release * .28;
-            p.vx += (targetX - x) * .00042 * cohesion + Math.sin(t * .009 * p.speed + p.phase) * release * .045;
-            p.vy += (targetY - y) * .00042 * cohesion + Math.cos(t * .008 * p.speed + p.phase * 1.4) * release * .045;
-            const drag = .92 + release * .055;
-            p.vx = Math.max(-7, Math.min(7, p.vx * drag));
-            p.vy = Math.max(-7, Math.min(7, p.vy * drag));
-            p.x += p.vx / width;
-            p.y += p.vy / height;
-            // Wrap softly at the edges so every mote remains part of the scene.
-            if (p.x < -.02) p.x = 1.02; else if (p.x > 1.02) p.x = -.02;
-            if (p.y < -.02) p.y = 1.02; else if (p.y > 1.02) p.y = -.02;
           }
-          x = p.x * width + driftX; y = p.y * height + driftY;
-          const radius = p.r * (p.hot ? 1 : .7);
-          const flicker = .28 + (Math.sin(t * .04 * p.speed + p.phase) + 1) * .24;
-          ctx.globalAlpha = p.hot ? flicker : flicker * .48;
-          ctx.fillStyle = particleColor;
-          ctx.beginPath();
-          ctx.arc(x, y, radius, 0, Math.PI * 2);
-          ctx.fill();
+          renderCtx.putImageData(renderImage, 0, 0);
+          ctx.drawImage(renderCanvas, 0, 0, canvas.width, canvas.height);
         }
-        ctx.restore();
         if (!reduce) requestAnimationFrame(draw);
       }
       addEventListener('resize', resize, { passive: true });
-      addEventListener('pointermove', e => { pointer.tx = e.clientX; pointer.ty = e.clientY; pointer.active = true; }, { passive: true });
-      addEventListener('pointerleave', () => { pointer.active = false; pointer.tx = -1000; pointer.ty = -1000; }, { passive: true });
       resize(); draw();
     })();
   </script>
