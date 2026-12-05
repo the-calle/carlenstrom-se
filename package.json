@@ -1,0 +1,17 @@
+{
+  "name": "carlenstrom-se",
+  "version": "1.0.0",
+  "description": "An independent creative studio making brands impossible to ignore.",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo 'Static site - no build required'",
+    "lint": "echo 'No linter configured'"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
