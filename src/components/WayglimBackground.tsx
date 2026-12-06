@@ -148,26 +148,162 @@ const WAYGLIM_SETTINGS = {
   "startSeconds": 58.6716
 };
 
+const WAYGLIM_OVERLAY_SETTINGS = {
+  "aspectRatio": 1.777778,
+  "background": [
+    0.0118,
+    0.0275,
+    0.0706
+  ],
+  "durationSeconds": 60,
+  "maxPixelRatio": 2,
+  "pace": 1.05,
+  "params": {
+    "balanceX": 0,
+    "balanceY": 0,
+    "bend": 48,
+    "chromaSplit": 14,
+    "cornerRadius": 12,
+    "curve": "line",
+    "curveDepth": 0,
+    "customColors": [
+      [
+        1,
+        0.1686,
+        0.8392
+      ],
+      [
+        0.4784,
+        0.2353,
+        1
+      ],
+      [
+        0,
+        0.898,
+        1
+      ],
+      [
+        1,
+        0.3725,
+        0.6353
+      ]
+    ],
+    "effectArea": "core",
+    "form": "ring",
+    "formRotate": 111,
+    "formRound": 35,
+    "formSize": 100,
+    "formSpin": -1,
+    "frameShape": "rounded",
+    "glow": 21,
+    "grainAmount": 36,
+    "grainDistortion": 50,
+    "grainEnabled": true,
+    "grainDrift": 35,
+    "grainScale": 88,
+    "grainSoftness": 12,
+    "height": 50,
+    "inset": 0,
+    "lens": {
+      "angle": 274,
+      "bias": 0.12,
+      "count": 2,
+      "dispersion": 0.48,
+      "dispersionColor": 0.46,
+      "dispersionShift": 0.11,
+      "enabled": true,
+      "focusCenter": 0.8,
+      "focusEdges": 1,
+      "grainMixer": 0,
+      "grainOverlay": 0,
+      "imageX": 0,
+      "imageY": 0,
+      "lensBulge": 0,
+      "lensCircle": 0,
+      "noise": 0,
+      "noiseFrequency": 0.25,
+      "noiseOffset": 0,
+      "perspective": 0.4,
+      "spread": 0.54,
+      "swirl": -0.14
+    },
+    "lightTravel": 80,
+    "masks": [
+      {
+        "blur": 60,
+        "centerX": 0,
+        "centerY": 0,
+        "height": 80,
+        "rotation": 0,
+        "width": 120
+      }
+    ],
+    "masksEnabled": false,
+    "mode": "central",
+    "phase": 56,
+    "pointer": {
+      "color": 35,
+      "enabled": false,
+      "glow": 25,
+      "grain": 50,
+      "pull": 40,
+      "reach": 35,
+      "smoothing": 45
+    },
+    "position": 50,
+    "refraction": 49,
+    "saturation": 2,
+    "secondaryMotion": 78,
+    "shading": 0,
+    "softness": 74,
+    "spectrum": "custom",
+    "speed": 6,
+    "spread": 62,
+    "surfaceGrain": true,
+    "wobble": 63
+  },
+  "pauseOffscreen": true,
+  "respectReducedMotion": true,
+  "startSeconds": 49.8398
+};
+
 const WAYGLIM_BASE_RIPPLE = {
   wobble: WAYGLIM_SETTINGS.params.wobble,
   secondaryMotion: WAYGLIM_SETTINGS.params.secondaryMotion,
   refraction: WAYGLIM_SETTINGS.params.refraction
 };
 
+const WAYGLIM_OVERLAY_BASE_RIPPLE = {
+  wobble: WAYGLIM_OVERLAY_SETTINGS.params.wobble,
+  secondaryMotion: WAYGLIM_OVERLAY_SETTINGS.params.secondaryMotion,
+  refraction: WAYGLIM_OVERLAY_SETTINGS.params.refraction,
+  chromaSplit: WAYGLIM_OVERLAY_SETTINGS.params.chromaSplit,
+  glow: WAYGLIM_OVERLAY_SETTINGS.params.glow,
+  grainAmount: WAYGLIM_OVERLAY_SETTINGS.params.grainAmount
+};
+
 export type WayglimAudioLevels = {
   bass: number;
-  body: number;
   high: number;
 };
 
-export function setWayglimAudioLevels({ bass, body, high }: WayglimAudioLevels) {
+export function setWayglimAudioLevels({ bass, high }: WayglimAudioLevels) {
   const params = WAYGLIM_SETTINGS.params;
-  params.wobble = Math.min(100, WAYGLIM_BASE_RIPPLE.wobble + bass * 26 + body * 14);
-  params.secondaryMotion = Math.min(100, WAYGLIM_BASE_RIPPLE.secondaryMotion + bass * 34 + body * 18);
-  params.refraction = Math.min(100, WAYGLIM_BASE_RIPPLE.refraction + bass * 16 + body * 14 + high * 8);
+  params.wobble = Math.min(100, WAYGLIM_BASE_RIPPLE.wobble + bass * 26);
+  params.secondaryMotion = Math.min(100, WAYGLIM_BASE_RIPPLE.secondaryMotion + bass * 34);
+  params.refraction = Math.min(100, WAYGLIM_BASE_RIPPLE.refraction + bass * 16);
+
+  const overlayParams = WAYGLIM_OVERLAY_SETTINGS.params;
+  overlayParams.wobble = Math.min(100, WAYGLIM_OVERLAY_BASE_RIPPLE.wobble + high * 18);
+  overlayParams.secondaryMotion = Math.min(100, WAYGLIM_OVERLAY_BASE_RIPPLE.secondaryMotion + high * 22);
+  overlayParams.refraction = Math.min(100, WAYGLIM_OVERLAY_BASE_RIPPLE.refraction + high * 22);
+  overlayParams.chromaSplit = Math.min(100, WAYGLIM_OVERLAY_BASE_RIPPLE.chromaSplit + high * 26);
+  overlayParams.glow = Math.min(100, WAYGLIM_OVERLAY_BASE_RIPPLE.glow + high * 30);
+  overlayParams.grainAmount = Math.min(100, WAYGLIM_OVERLAY_BASE_RIPPLE.grainAmount + high * 24);
 }
 
 const WAYGLIM_BACKGROUND = "rgb(5, 5, 10)";
+const WAYGLIM_OVERLAY_BACKGROUND = "rgb(3, 7, 18)";
 const WAYGLIM_ASPECT = 1.777778;
 
 export type WayglimBackgroundProps = {
@@ -180,20 +316,25 @@ export type WayglimBackgroundProps = {
   style?: CSSProperties;
 };
 
-export default function WayglimBackground({ className, style, layout = "fill", paused = false, label }: WayglimBackgroundProps) {
+type WayglimLayerProps = WayglimBackgroundProps & {
+  settings: typeof WAYGLIM_SETTINGS;
+  backgroundColor: string;
+};
+
+function WayglimLayer({ className, style, layout = "fill", paused = false, label, settings, backgroundColor }: WayglimLayerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<{ destroy(): void; setPaused(paused: boolean): void } | null>(null);
 
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return undefined;
-    const player = mountWayglim(container, WAYGLIM_SETTINGS);
+    const player = mountWayglim(container, settings);
     playerRef.current = player;
     return () => {
       player.destroy();
       playerRef.current = null;
     };
-  }, []);
+  }, [settings]);
 
   useEffect(() => {
     playerRef.current?.setPaused(paused);
@@ -211,7 +352,22 @@ export default function WayglimBackground({ className, style, layout = "fill", p
       aria-label={label}
       aria-hidden={label ? undefined : true}
       data-wayglim=""
-      style={{ ...box, overflow: "hidden", pointerEvents: "none", backgroundColor: WAYGLIM_BACKGROUND, ...style }}
+      style={{ ...box, overflow: "hidden", pointerEvents: "none", backgroundColor, ...style }}
+    />
+  );
+}
+
+export default function WayglimBackground(props: WayglimBackgroundProps) {
+  return <WayglimLayer {...props} settings={WAYGLIM_SETTINGS} backgroundColor={WAYGLIM_BACKGROUND} />;
+}
+
+export function WayglimOverlay(props: WayglimBackgroundProps) {
+  return (
+    <WayglimLayer
+      {...props}
+      settings={WAYGLIM_OVERLAY_SETTINGS}
+      backgroundColor={WAYGLIM_OVERLAY_BACKGROUND}
+      style={{ mixBlendMode: "screen", opacity: 0.72, ...props.style }}
     />
   );
 }

@@ -18,7 +18,6 @@ let analyser: AnalyserNode | undefined;
 let frequencyData: Uint8Array<ArrayBuffer> | undefined;
 let visualizerFrame: number | undefined;
 let bassLevel = 0;
-let bodyLevel = 0;
 let highLevel = 0;
 
 function initializeAudioAnalysis() {
@@ -63,18 +62,16 @@ function renderAudioResponse() {
 
   if (musicPlaying && analyser && frequencyData) analyser.getByteFrequencyData(frequencyData);
   const bassTarget = musicPlaying ? clampLevel((averageBand(35, 150) - 0.07) * 3.2) : 0;
-  const bodyTarget = musicPlaying ? clampLevel((averageBand(150, 1500) - 0.035) * 4) : 0;
   const highTarget = musicPlaying ? clampLevel((averageBand(2500, 10000) - 0.025) * 5) : 0;
   bassLevel = smoothLevel(bassLevel, bassTarget, 0.34, 0.09);
-  bodyLevel = smoothLevel(bodyLevel, bodyTarget, 0.2, 0.07);
   highLevel = smoothLevel(highLevel, highTarget, 0.24, 0.08);
 
-  setWayglimAudioLevels({ bass: bassLevel, body: bodyLevel, high: highLevel });
+  setWayglimAudioLevels({ bass: bassLevel, high: highLevel });
 
-  if (musicPlaying || bassLevel > 0.005 || bodyLevel > 0.005 || highLevel > 0.005) {
+  if (musicPlaying || bassLevel > 0.005 || highLevel > 0.005) {
     visualizerFrame = window.requestAnimationFrame(renderAudioResponse);
   } else {
-    setWayglimAudioLevels({ bass: 0, body: 0, high: 0 });
+    setWayglimAudioLevels({ bass: 0, high: 0 });
   }
 }
 
@@ -196,6 +193,8 @@ function applyPickedColor() {
   root.style.setProperty("--orange", hex);
   root.style.setProperty("--liquid-rgb", rgb.join(", "));
   root.style.setProperty("--wayglim-hue", `${hue - 14}deg`);
+  root.style.setProperty("--wayglim-saturation", String(saturation));
+  root.style.setProperty("--wayglim-brightness", String(brightness));
   colorTrigger.setAttribute("aria-pressed", "true");
 }
 
