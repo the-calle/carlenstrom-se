@@ -1,0 +1,5 @@
+Wayglim Background includes Paper Shaders.
+Copyright 2026 Paper.
+Licensed under the Apache License, Version 2.0. The complete license is available at
+/licenses/Apache-2.0.txt.
+Source: https://shaders.paper.design

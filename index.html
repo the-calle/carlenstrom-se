@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#160c0b" />
+  <meta name="theme-color" content="#05050a" />
   <meta name="description" content="An independent creative studio making brands impossible to ignore." />
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -11,15 +11,12 @@
   <script defer src="/_vercel/insights/script.js"></script>
   <title>thecalle</title>
   <style>
-    :root { color-scheme: dark; --orange: #f06b4e; --ink: #160c0b; --paper: #fff7f4; --liquid-rgb: 240, 107, 78; }
+    :root { color-scheme: dark; --orange: #f06b4e; --ink: #05050a; --paper: #fff7f4; --liquid-rgb: 240, 107, 78; --wayglim-hue: 0deg; }
     * { box-sizing: border-box; }
     html, body { width: 100%; min-height: 100%; margin: 0; }
     body { background: var(--ink); color: var(--paper); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; overflow: hidden; }
-    .scene { position: relative; isolation: isolate; min-height: 100svh; overflow: hidden; background: #101514; }
-    #liquid { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; filter: blur(.45px) saturate(1.08); transform: scale(1.004); }
-    .scene::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at center, transparent 38%, rgba(0,0,0,.08) 78%, rgba(0,0,0,.28) 130%), linear-gradient(90deg, rgba(0,0,0,.08), transparent 35% 65%, rgba(0,0,0,.08)); }
-    .scene::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .035; background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.16) 4px); mix-blend-mode: screen; }
-    .grain { position: absolute; inset: -50%; z-index: -1; pointer-events: none; opacity: .03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E"); transform: translateZ(0); }
+    .scene { position: relative; isolation: isolate; min-height: 100svh; overflow: hidden; background: #05050a; }
+    #wayglim-background-root { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; filter: hue-rotate(var(--wayglim-hue)); }
     header { position: absolute; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 30px clamp(22px, 5vw, 76px); z-index: 2; }
     .wordmark { display: inline-flex; gap: 10px; align-items: center; color: var(--paper); text-decoration: none; font-size: 15px; letter-spacing: -.04em; font-weight: 720; }
     .mark { width: 23px; height: 23px; display: block; position: relative; }
@@ -35,19 +32,18 @@
     .hero { width: min(840px, 100%); margin-top: -1vh; animation: headline-drift 8s ease-in-out 1.2s infinite; }
     .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: rgba(255,247,240,.78); text-transform: uppercase; letter-spacing: .19em; font-size: 10px; font-weight: 650; text-decoration: none; transition: color .2s ease; }
     .eyebrow:hover { color: #fff; }
-    h1 { width: 100%; margin: 25px 0 19px; max-width: 900px; color: #fff; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: clamp(34px, 9.2vw, 138px); letter-spacing: -.04em; line-height: 1.2; font-weight: 700; text-align: left; white-space: nowrap; }
+    h1 { width: 100%; margin: 25px 0 19px; max-width: 900px; color: #fff; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: clamp(34px, 9.2vw, 138px); letter-spacing: -.04em; line-height: 1.2; font-weight: 700; text-align: left; white-space: nowrap; mix-blend-mode: difference; }
     .headline-line { display: inline-block; animation: headline-reveal 850ms cubic-bezier(.2,.8,.2,1) both; }
-    .headline-accent { color: #fff; background: linear-gradient(108deg, #f8fbff 0%, #aeb8c5 18%, #fff 34%, rgba(var(--liquid-rgb),.95) 48%, #fff 57%, #8f9eae 75%, #f9fbff 100%); background-size: 250% 100%; background-position: 0 50%; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 22px rgba(var(--liquid-rgb),.18); animation: headline-reveal 850ms cubic-bezier(.2,.8,.2,1) 120ms both, headline-sheen 1.3s ease-out 120ms both; }
+    .headline-accent { color: #fff; -webkit-text-fill-color: currentColor; animation: headline-reveal 850ms cubic-bezier(.2,.8,.2,1) 120ms both; }
     @keyframes headline-drift { 50% { transform: translateY(-4px); } }
     @keyframes headline-reveal { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes headline-sheen { from { background-position: 100% 50%; } to { background-position: 0 50%; } }
     .intro { max-width: 430px; margin: 0 auto; color: rgba(255,247,240,.74); font-size: clamp(14px, 1.5vw, 17px); line-height: 1.65; }
     .actions { display: flex; justify-content: center; align-items: center; gap: 23px; margin-top: 31px; }
     .button { display: inline-flex; align-items: center; gap: 14px; padding: 14px 19px; background: var(--orange); color: #1b0904; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 700; transition: transform .2s ease, background .2s ease; }
     .button:hover { transform: translateY(-2px); background: #ff7047; }
     .button .arrow { font-size: 17px; line-height: 10px; }
     .work-link { color: var(--paper); font-size: 13px; text-decoration: none; border-bottom: 1px solid rgba(255,247,240,.4); padding-bottom: 4px; }
-    .theme-picker { position: absolute; z-index: 3; left: 50%; bottom: 25px; transform: translateX(-50%); display: flex; gap: 12px; align-items: center; padding: 11px 14px; border: 0; border-radius: 999px; background: rgba(255,255,255,.2); backdrop-filter: blur(12px); }
+    .theme-picker { position: absolute; z-index: 3; left: 50%; bottom: 25px; transform: translateX(-50%); display: flex; gap: 12px; align-items: center; padding: 11px 14px; border: 1px solid rgba(255,255,255,.13); border-radius: 999px; background: rgba(8,9,16,.82); box-shadow: 0 12px 40px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.06); backdrop-filter: blur(16px) saturate(140%); }
     .theme-dot { appearance: none; width: 14px; height: 14px; flex: 0 0 14px; padding: 0; border: 0; border-radius: 50%; background: var(--swatch); cursor: pointer; transition: outline-color .2s ease; }
     .theme-dot[aria-pressed="true"] { outline: 1px solid var(--paper); outline-offset: 3px; }
     .theme-dot:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
@@ -62,8 +58,8 @@
     .custom-picker { position: relative; }
     .custom-color { display: block; width: 14px; height: 14px; flex: 0 0 14px; padding: 0; border: 0; border-radius: 50%; background: conic-gradient(#ff4438, #ffae00, #e6f33b, #38d970, #21c7d9, #397bff, #a746e8, #ff4438); cursor: pointer; }
     .custom-color:focus-visible, .custom-color[aria-pressed="true"] { outline: 1px solid var(--paper); outline-offset: 3px; }
-    .color-popover { position: absolute; right: 50%; bottom: calc(100% + 25px); transform: translateX(50%); width: 224px; padding: 12px; border: 0; border-radius: 12px; background: rgba(255,255,255,.2); backdrop-filter: blur(12px); }
-    .color-popover::after { content: ""; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); width: 0; height: 0; border: 7px solid transparent; border-top-color: rgba(255,255,255,.2); }
+    .color-popover { position: absolute; right: 50%; bottom: calc(100% + 25px); transform: translateX(50%); width: 224px; padding: 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; background: rgba(8,9,16,.96); box-shadow: 0 16px 44px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.06); backdrop-filter: blur(16px) saturate(140%); }
+    .color-popover::after { content: ""; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); width: 0; height: 0; border: 7px solid transparent; border-top-color: rgba(8,9,16,.96); }
     .color-popover[hidden] { display: none; }
     .color-popover:not([hidden]) { transform-origin: bottom center; animation: picker-in 300ms cubic-bezier(.2,.8,.2,1) both; }
     @keyframes picker-in { from { opacity: 0; transform: translate(50%, 9px) scale(.96); } to { opacity: 1; transform: translate(50%, 0) scale(1); } }
@@ -71,8 +67,8 @@
     @keyframes picker-out { from { opacity: 1; transform: translate(50%, 0) scale(1); } to { opacity: 0; transform: translate(50%, 8px) scale(.97); } }
     #color-field { display: block; width: 100%; height: 132px; border-radius: 7px; cursor: crosshair; touch-action: none; }
     #color-hue { display: block; width: 100%; height: 14px; margin: 12px 0 0; border: 0; border-radius: 99px; appearance: none; background: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); cursor: pointer; }
-    #color-hue::-webkit-slider-thumb { width: 15px; height: 15px; border: 2px solid white; border-radius: 50%; appearance: none; background: #222; }
-    #color-hue::-moz-range-thumb { width: 11px; height: 11px; border: 2px solid white; border-radius: 50%; background: #222; }
+    #color-hue::-webkit-slider-thumb { width: 15px; height: 15px; border: 2px solid white; border-radius: 50%; appearance: none; background: #171923; }
+    #color-hue::-moz-range-thumb { width: 11px; height: 11px; border: 2px solid white; border-radius: 50%; background: #171923; }
     #color-hue:focus-visible { outline: 2px solid white; outline-offset: 4px; }
     @media (max-width: 600px) { header { padding-top: 22px; } nav a:not(.contact) { display: none; } nav .contact { padding: 10px 14px; } main { padding: 80px 20px; } .intro { max-width: 330px; } .theme-picker { bottom: 19px; } }
     @media (prefers-reduced-motion: reduce) {
@@ -83,13 +79,12 @@
 </head>
 <body>
   <div class="scene">
-    <canvas id="liquid" aria-hidden="true"></canvas>
-    <div class="grain" aria-hidden="true"></div>
+    <div id="wayglim-background-root" aria-hidden="true"></div>
     <header>
     </header>
     <main id="top">
       <section class="hero" aria-labelledby="headline">
-        <h1 id="headline"><span class="headline-line headline-accent">Something is</span><br /><span class="headline-line headline-accent">shaping up</span></h1>
+        <h1 id="headline"><span class="headline-line headline-accent">Something is</span><br /><span class="headline-line headline-accent">awakening.</span></h1>
       </section>
     </main>
     <div class="theme-picker" role="group" aria-label="Välj bakgrundsfärg">
@@ -112,369 +107,7 @@
       <iframe id="soundcloud-player" title="SoundCloud-musikspelare" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/carl-enstroem/testarossa&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&visual=false" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" tabindex="-1"></iframe>
     </div>
   </div>
-  <script>
-    (() => {
-      const musicButton = document.querySelector('#music-toggle');
-      const musicLabel = document.querySelector('#music-label');
-      const soundcloud = document.querySelector('#soundcloud-player');
-      let musicPlaying = false;
-      function soundcloudCommand(method) {
-        soundcloud.contentWindow?.postMessage(JSON.stringify({ method }), 'https://w.soundcloud.com');
-      }
-      window.addEventListener('message', event => {
-        if (event.origin !== 'https://w.soundcloud.com' || !musicPlaying) return;
-        let payload;
-        try { payload = typeof event.data === 'string' ? JSON.parse(event.data) : event.data; } catch { return; }
-        if (payload?.[0]?.event === 'finish' || payload?.event === 'finish') soundcloudCommand('play');
-      });
-      musicButton.addEventListener('click', () => {
-        soundcloudCommand(musicPlaying ? 'pause' : 'play');
-        musicPlaying = !musicPlaying;
-        musicButton.setAttribute('aria-pressed', String(musicPlaying));
-        musicButton.setAttribute('aria-label', musicPlaying ? 'Pausa Meanwhile' : 'Spela Meanwhile');
-        musicButton.querySelector('svg').innerHTML = musicPlaying
-          ? '<path d="M4 3h3v10H4zm5 0h3v10H9z"/>'
-          : '<path d="M5 3.2c0-.5.55-.8.98-.54l7.1 4.3a.64.64 0 0 1 0 1.08l-7.1 4.3A.64.64 0 0 1 5 11.8z"/>';
-      });
-      const canvas = document.querySelector('#liquid');
-      const gl = canvas.getContext('webgl', { alpha: false, antialias: false });
-      const ctx = gl ? null : canvas.getContext('2d', { alpha: false });
-      const renderCanvas = gl ? null : document.createElement('canvas');
-      const renderCtx = renderCanvas?.getContext('2d', { alpha: false }) ?? null;
-      let renderImage;
-      let shaderProgram = null, shaderPosition = -1, shaderUniforms = null;
-      if (gl) {
-        const precision = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT).precision ? 'highp' : 'mediump';
-        const vertexSource = 'attribute vec2 a_position; void main(){ gl_Position=vec4(a_position,0.0,1.0); }';
-        const fragmentSource = `
-          precision ${precision} float;
-          uniform vec2 u_resolution;
-          uniform float u_time;
-          uniform vec3 u_theme;
-          uniform vec3 u_dark;
-          uniform vec3 u_chrome;
-          uniform vec3 u_sheenA;
-          uniform vec3 u_sheenB;
-          uniform vec3 u_sheenC;
-          void main() {
-            float unit = min(u_resolution.x, u_resolution.y);
-            float px = gl_FragCoord.x / unit;
-            float py = gl_FragCoord.y / unit;
-            float flowX = px + sin(py * 8.5 + px * 4.2 - u_time) * 0.35;
-            float flowY = py + cos(px * 7.1 + py * 4.7 + u_time * 0.8) * 0.34;
-            float wave = sin(flowX * 10.4 + flowY * 7.2 + (flowX - flowY) * 2.6 + u_time * 0.1);
-            float oilShape = smoothstep(0.0, 1.0, clamp((wave + 0.16) * 2.2, 0.0, 1.0));
-            float sheenPhase = smoothstep(0.0, 1.0, clamp((wave + 1.0) * 0.5, 0.0, 1.0));
-            float colorShift = sheenPhase < 0.5 ? sheenPhase * 2.0 : (sheenPhase - 0.5) * 2.0;
-            vec3 firstSheen = sheenPhase < 0.5 ? u_sheenA : u_sheenB;
-            vec3 secondSheen = sheenPhase < 0.5 ? u_sheenB : u_sheenC;
-            vec3 film = mix(firstSheen, secondSheen, colorShift) * 0.28 + u_theme * 0.72;
-            float filmAmount = 0.3 + oilShape * 0.36;
-            float boundaryDistance = abs(wave + 0.12 - 0.13);
-            float chromeBand = max(0.0, 1.0 - boundaryDistance * 20.0) * 0.24;
-            float chromeHighlight = max(0.0, 1.0 - boundaryDistance * 65.0) * 0.4;
-            float darkRim = max(0.0, 1.0 - abs(boundaryDistance - 0.021) * 55.0) * 0.14;
-            float chromaticRim = max(0.0, 1.0 - abs(boundaryDistance - 0.04) * 30.0) * 0.56;
-            float themeRim = max(0.0, 1.0 - abs(boundaryDistance - 0.065) * 24.0) * 0.24;
-            vec3 result = mix(u_dark, film, filmAmount);
-            result = mix(result, u_chrome, chromeBand);
-            result += (vec3(250.0, 253.0, 255.0) / 255.0 - result) * chromeHighlight;
-            result = mix(result, u_dark, darkRim);
-            result = mix(result, film, chromaticRim);
-            result = mix(result, u_theme, themeRim);
-            gl_FragColor = vec4(clamp(result, 0.0, 1.0), 1.0);
-          }
-        `;
-        function compileShader(type, source) {
-          const shader = gl.createShader(type);
-          gl.shaderSource(shader, source);
-          gl.compileShader(shader);
-          if (gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
-          console.error('Background shader compilation failed:', gl.getShaderInfoLog(shader));
-          gl.deleteShader(shader);
-          return null;
-        }
-        const vertexShader = compileShader(gl.VERTEX_SHADER, vertexSource);
-        const fragmentShader = compileShader(gl.FRAGMENT_SHADER, fragmentSource);
-        if (vertexShader && fragmentShader) {
-          shaderProgram = gl.createProgram();
-          gl.attachShader(shaderProgram, vertexShader);
-          gl.attachShader(shaderProgram, fragmentShader);
-          gl.linkProgram(shaderProgram);
-          if (!gl.getProgramParameter(shaderProgram, gl.LINK_STATUS)) {
-            console.error('Background shader linking failed:', gl.getProgramInfoLog(shaderProgram));
-            gl.deleteProgram(shaderProgram);
-            shaderProgram = null;
-          }
-          gl.deleteShader(vertexShader);
-          gl.deleteShader(fragmentShader);
-        }
-        if (shaderProgram) {
-          const buffer = gl.createBuffer();
-          gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-          shaderPosition = gl.getAttribLocation(shaderProgram, 'a_position');
-          gl.enableVertexAttribArray(shaderPosition);
-          gl.vertexAttribPointer(shaderPosition, 2, gl.FLOAT, false, 0, 0);
-          shaderUniforms = {
-            resolution: gl.getUniformLocation(shaderProgram, 'u_resolution'),
-            time: gl.getUniformLocation(shaderProgram, 'u_time'),
-            theme: gl.getUniformLocation(shaderProgram, 'u_theme'),
-            dark: gl.getUniformLocation(shaderProgram, 'u_dark'),
-            chrome: gl.getUniformLocation(shaderProgram, 'u_chrome'),
-            sheenA: gl.getUniformLocation(shaderProgram, 'u_sheenA'),
-            sheenB: gl.getUniformLocation(shaderProgram, 'u_sheenB'),
-            sheenC: gl.getUniformLocation(shaderProgram, 'u_sheenC')
-          };
-        } else {
-          canvas.style.display = 'none';
-        }
-      }
-      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const themes = {
-        cobalt: { ink: '#090b20', paper: '#f1f2ff', rgb: '70, 91, 255' },
-        chartreuse: { ink: '#10140a', paper: '#f5ffe8', rgb: '199, 244, 100' },
-        coral: { ink: '#160c0b', paper: '#fff7f4', rgb: '240, 107, 78' },
-        ice: { ink: '#0c1218', paper: '#f2f8fc', rgb: '199, 217, 232' }
-      };
-      const customTrigger = document.querySelector('#custom-color-trigger');
-      const colorPopover = document.querySelector('#color-popover');
-      const colorField = document.querySelector('#color-field');
-      const fieldCtx = colorField.getContext('2d');
-      const hueSlider = document.querySelector('#color-hue');
-      let hue = 14, saturation = .84, brightness = 1;
-      function closeColorPicker() {
-        if (colorPopover.hidden || colorPopover.classList.contains('is-closing')) return;
-        colorPopover.classList.add('is-closing');
-        customTrigger.setAttribute('aria-expanded', 'false');
-      }
-      colorPopover.addEventListener('animationend', event => {
-        if (event.animationName !== 'picker-out') return;
-        colorPopover.classList.remove('is-closing');
-        colorPopover.hidden = true;
-      });
-      function drawColorField() {
-        const w = colorField.width, h = colorField.height;
-        fieldCtx.fillStyle = `hsl(${hue} 100% 50%)`;
-        fieldCtx.fillRect(0, 0, w, h);
-        const white = fieldCtx.createLinearGradient(0, 0, w, 0);
-        white.addColorStop(0, '#fff'); white.addColorStop(1, 'rgba(255,255,255,0)');
-        fieldCtx.fillStyle = white; fieldCtx.fillRect(0, 0, w, h);
-        const black = fieldCtx.createLinearGradient(0, 0, 0, h);
-        black.addColorStop(0, 'rgba(0,0,0,0)'); black.addColorStop(1, '#000');
-        fieldCtx.fillStyle = black; fieldCtx.fillRect(0, 0, w, h);
-        const x = saturation * w, y = (1 - brightness) * h;
-        fieldCtx.beginPath(); fieldCtx.arc(x, y, 10, 0, Math.PI * 2);
-        fieldCtx.strokeStyle = '#111'; fieldCtx.lineWidth = 4; fieldCtx.stroke();
-        fieldCtx.beginPath(); fieldCtx.arc(x, y, 10, 0, Math.PI * 2);
-        fieldCtx.strokeStyle = '#fff'; fieldCtx.lineWidth = 2; fieldCtx.stroke();
-      }
-      function applyPickedColor() {
-        const chroma = brightness * saturation;
-        const section = hue / 60;
-        const secondary = chroma * (1 - Math.abs(section % 2 - 1));
-        let channels = section < 1 ? [chroma, secondary, 0] : section < 2 ? [secondary, chroma, 0] : section < 3 ? [0, chroma, secondary] : section < 4 ? [0, secondary, chroma] : section < 5 ? [secondary, 0, chroma] : [chroma, 0, secondary];
-        const match = brightness - chroma;
-        const rgb = channels.map(value => Math.round((value + match) * 255));
-        const hex = '#' + rgb.map(value => value.toString(16).padStart(2, '0')).join('');
-        const root = document.documentElement;
-        root.style.setProperty('--orange', hex);
-        root.style.setProperty('--liquid-rgb', rgb.join(', '));
-        document.querySelector('.scene').style.background = `radial-gradient(ellipse at 50% 50%, color-mix(in srgb, ${hex} 16%, #080605), #080605 60%, #000 120%)`;
-        document.querySelectorAll('.theme-dot').forEach(dot => dot.setAttribute('aria-pressed', 'false'));
-        customTrigger.setAttribute('aria-pressed', 'true');
-      }
-      function selectFieldPoint(event) {
-        const rect = colorField.getBoundingClientRect();
-        saturation = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
-        brightness = 1 - Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
-        drawColorField(); applyPickedColor();
-      }
-      customTrigger.addEventListener('click', () => {
-        const open = colorPopover.hidden || colorPopover.classList.contains('is-closing');
-        if (open) {
-          colorPopover.classList.remove('is-closing');
-          colorPopover.hidden = false;
-        } else closeColorPicker();
-        customTrigger.setAttribute('aria-expanded', String(open));
-        if (open) drawColorField();
-      });
-      colorField.addEventListener('pointerdown', event => {
-        colorField.setPointerCapture(event.pointerId); selectFieldPoint(event);
-      });
-      colorField.addEventListener('pointermove', event => {
-        if (event.buttons) selectFieldPoint(event);
-      });
-      colorField.addEventListener('keydown', event => {
-        const step = event.shiftKey ? .1 : .025;
-        if (event.key === 'ArrowLeft') saturation = Math.max(0, saturation - step);
-        else if (event.key === 'ArrowRight') saturation = Math.min(1, saturation + step);
-        else if (event.key === 'ArrowUp') brightness = Math.min(1, brightness + step);
-        else if (event.key === 'ArrowDown') brightness = Math.max(0, brightness - step);
-        else return;
-        event.preventDefault(); drawColorField(); applyPickedColor();
-      });
-      hueSlider.addEventListener('input', () => { hue = Number(hueSlider.value); drawColorField(); applyPickedColor(); });
-      document.addEventListener('pointerdown', event => {
-        if (!event.target.closest('.custom-picker')) closeColorPicker();
-      });
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && !colorPopover.hidden) {
-          closeColorPicker();
-          customTrigger.focus();
-        }
-      });
-      document.querySelectorAll('.theme-dot').forEach(button => button.addEventListener('click', () => {
-        const theme = themes[button.dataset.theme], root = document.documentElement;
-        root.style.setProperty('--ink', theme.ink);
-        root.style.setProperty('--paper', theme.paper);
-        root.style.setProperty('--orange', `rgb(${theme.rgb})`);
-        root.style.setProperty('--liquid-rgb', theme.rgb);
-        root.style.colorScheme = 'dark';
-        document.querySelector('.scene').style.background = `radial-gradient(ellipse at 50% 50%, color-mix(in srgb, rgb(${theme.rgb}) 15%, ${theme.ink}), ${theme.ink} 60%, #000 120%)`;
-        document.querySelectorAll('.theme-dot').forEach(dot => dot.setAttribute('aria-pressed', String(dot === button)));
-        customTrigger.setAttribute('aria-pressed', 'false');
-      }));
-      let width = 0, height = 0, renderWidth = 0, renderHeight = 0, lastFrame = 0;
-      let xSinFlow, xCosFlow, xSinCross, xCosCross, ySinFlow, yCosFlow, ySinCross, yCosCross;
-      function resize() {
-        width = innerWidth; height = innerHeight;
-        const outputScale = Math.min(devicePixelRatio || 1, 1.5, 1200 / width, 900 / height);
-        canvas.width = Math.round(width * outputScale); canvas.height = Math.round(height * outputScale);
-        canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
-        if (gl) {
-          gl.viewport(0, 0, canvas.width, canvas.height);
-        } else {
-          const renderScale = Math.min(1, 760 / width, 570 / height);
-          renderWidth = Math.max(1, Math.round(width * renderScale));
-          renderHeight = Math.max(1, Math.round(height * renderScale));
-          renderCanvas.width = renderWidth; renderCanvas.height = renderHeight;
-          renderImage = renderCtx.createImageData(renderWidth, renderHeight);
-          xSinFlow = new Float32Array(renderWidth); xCosFlow = new Float32Array(renderWidth);
-          xSinCross = new Float32Array(renderWidth); xCosCross = new Float32Array(renderWidth);
-          ySinFlow = new Float32Array(renderHeight); yCosFlow = new Float32Array(renderHeight);
-          ySinCross = new Float32Array(renderHeight); yCosCross = new Float32Array(renderHeight);
-          ctx.setTransform(1, 0, 0, 1, 0, 0);
-          ctx.imageSmoothingEnabled = true;
-          ctx.imageSmoothingQuality = 'high';
-        }
-      }
-      function draw(now = 0) {
-        const frameInterval = gl ? 33 : 40;
-        if (!reduce && now - lastFrame < frameInterval) { requestAnimationFrame(draw); return; }
-        lastFrame = now;
-        const time = reduce ? 0 : now * .00048;
-        const color = getComputedStyle(document.documentElement).getPropertyValue('--liquid-rgb').split(',').map(Number);
-        const dark = color.map(channel => Math.round(channel * .18 + 4));
-        const darkRed = dark[0], darkGreen = dark[1], darkBlue = dark[2];
-        const baseRed = color[0], baseGreen = color[1], baseBlue = color[2];
-        const chromeRed = Math.round(238 * .88 + baseRed * .12);
-        const chromeGreen = Math.round(241 * .88 + baseGreen * .12);
-        const chromeBlue = Math.round(246 * .88 + baseBlue * .12);
-        const [red, green, blue] = color.map(channel => channel / 255);
-        const maximum = Math.max(red, green, blue), minimum = Math.min(red, green, blue);
-        const delta = maximum - minimum;
-        const hue = delta === 0 ? 0 : maximum === red
-          ? 60 * (((green - blue) / delta) % 6)
-          : maximum === green ? 60 * ((blue - red) / delta + 2)
-            : 60 * ((red - green) / delta + 4);
-        function spectralColor(offset) {
-          const section = ((hue + offset + 360) % 360) / 60;
-          const chroma = .62, secondary = chroma * (1 - Math.abs(section % 2 - 1));
-          const channels = section < 1 ? [chroma, secondary, 0] : section < 2 ? [secondary, chroma, 0]
-            : section < 3 ? [0, chroma, secondary] : section < 4 ? [0, secondary, chroma]
-              : section < 5 ? [secondary, 0, chroma] : [chroma, 0, secondary];
-          return channels.map(channel => Math.round((channel + .28) * 255));
-        }
-        const sheenA = spectralColor(58), sheenB = spectralColor(-42), sheenC = spectralColor(178);
-        const sheenARed = sheenA[0], sheenAGreen = sheenA[1], sheenABlue = sheenA[2];
-        const sheenBRed = sheenB[0], sheenBGreen = sheenB[1], sheenBBlue = sheenB[2];
-        const sheenCRed = sheenC[0], sheenCGreen = sheenC[1], sheenCBlue = sheenC[2];
-        if (gl && shaderProgram) {
-          gl.useProgram(shaderProgram);
-          gl.uniform2f(shaderUniforms.resolution, canvas.width, canvas.height);
-          gl.uniform1f(shaderUniforms.time, time);
-          gl.uniform3f(shaderUniforms.theme, red, green, blue);
-          gl.uniform3f(shaderUniforms.dark, darkRed / 255, darkGreen / 255, darkBlue / 255);
-          gl.uniform3f(shaderUniforms.chrome, chromeRed / 255, chromeGreen / 255, chromeBlue / 255);
-          gl.uniform3f(shaderUniforms.sheenA, sheenARed / 255, sheenAGreen / 255, sheenABlue / 255);
-          gl.uniform3f(shaderUniforms.sheenB, sheenBRed / 255, sheenBGreen / 255, sheenBBlue / 255);
-          gl.uniform3f(shaderUniforms.sheenC, sheenCRed / 255, sheenCGreen / 255, sheenCBlue / 255);
-          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-        } else if (ctx) {
-          const w = renderWidth, h = renderHeight, data = renderImage.data;
-          const smooth = value => {
-            const x = Math.max(0, Math.min(1, value));
-            return x * x * (3 - 2 * x);
-          };
-          const unit = Math.min(w, h);
-          for (let x = 0; x < w; x++) {
-            const px = x / unit, flowPhase = px * 4.2 - time, crossPhase = px * 7.1;
-            xSinFlow[x] = Math.sin(flowPhase); xCosFlow[x] = Math.cos(flowPhase);
-            xSinCross[x] = Math.sin(crossPhase); xCosCross[x] = Math.cos(crossPhase);
-          }
-          for (let y = 0; y < h; y++) {
-            const py = y / unit, flowPhase = py * 8.5, crossPhase = py * 4.7 + time * .8;
-            ySinFlow[y] = Math.sin(flowPhase); yCosFlow[y] = Math.cos(flowPhase);
-            ySinCross[y] = Math.sin(crossPhase); yCosCross[y] = Math.cos(crossPhase);
-          }
-          for (let y = 0; y < h; y++) {
-            const py = y / unit;
-            for (let x = 0; x < w; x++) {
-              const px = x / unit;
-              const flowX = px + (ySinFlow[y] * xCosFlow[x] + yCosFlow[y] * xSinFlow[x]) * .35;
-              const flowY = py + (xCosCross[x] * yCosCross[y] - xSinCross[x] * ySinCross[y]) * .34;
-              const wave = Math.sin(flowX * 10.4 + flowY * 7.2 + (flowX - flowY) * 2.6 + time * .1);
-              const oilShape = smooth((wave + .16) * 2.2);
-              const sheenPhase = smooth((wave + 1) * .5);
-              const colorShift = sheenPhase < .5 ? sheenPhase * 2 : (sheenPhase - .5) * 2;
-              const firstRed = sheenPhase < .5 ? sheenARed : sheenBRed;
-              const firstGreen = sheenPhase < .5 ? sheenAGreen : sheenBGreen;
-              const firstBlue = sheenPhase < .5 ? sheenABlue : sheenBBlue;
-              const secondRed = sheenPhase < .5 ? sheenBRed : sheenCRed;
-              const secondGreen = sheenPhase < .5 ? sheenBGreen : sheenCGreen;
-              const secondBlue = sheenPhase < .5 ? sheenBBlue : sheenCBlue;
-              const filmRed = (firstRed * (1 - colorShift) + secondRed * colorShift) * .28 + baseRed * .72;
-              const filmGreen = (firstGreen * (1 - colorShift) + secondGreen * colorShift) * .28 + baseGreen * .72;
-              const filmBlue = (firstBlue * (1 - colorShift) + secondBlue * colorShift) * .28 + baseBlue * .72;
-              const filmAmount = .3 + oilShape * .36;
-              const boundaryDistance = Math.abs(wave + .12 - .13);
-              const chromeBand = Math.max(0, 1 - boundaryDistance * 20) * .24;
-              const chromeHighlight = Math.max(0, 1 - boundaryDistance * 65) * .4;
-              const darkRim = Math.max(0, 1 - Math.abs(boundaryDistance - .021) * 55) * .14;
-              const chromaticRim = Math.max(0, 1 - Math.abs(boundaryDistance - .04) * 30) * .56;
-              const themeRim = Math.max(0, 1 - Math.abs(boundaryDistance - .065) * 24) * .24;
-              let outRed = darkRed * (1 - filmAmount) + filmRed * filmAmount;
-              let outGreen = darkGreen * (1 - filmAmount) + filmGreen * filmAmount;
-              let outBlue = darkBlue * (1 - filmAmount) + filmBlue * filmAmount;
-              outRed = outRed * (1 - chromeBand) + chromeRed * chromeBand;
-              outGreen = outGreen * (1 - chromeBand) + chromeGreen * chromeBand;
-              outBlue = outBlue * (1 - chromeBand) + chromeBlue * chromeBand;
-              outRed += (250 - outRed) * chromeHighlight; outGreen += (253 - outGreen) * chromeHighlight; outBlue += (255 - outBlue) * chromeHighlight;
-              outRed = outRed * (1 - darkRim) + darkRed * darkRim;
-              outGreen = outGreen * (1 - darkRim) + darkGreen * darkRim;
-              outBlue = outBlue * (1 - darkRim) + darkBlue * darkRim;
-              outRed = outRed * (1 - chromaticRim) + filmRed * chromaticRim;
-              outGreen = outGreen * (1 - chromaticRim) + filmGreen * chromaticRim;
-              outBlue = outBlue * (1 - chromaticRim) + filmBlue * chromaticRim;
-              outRed = Math.round(outRed * (1 - themeRim) + baseRed * themeRim);
-              outGreen = Math.round(outGreen * (1 - themeRim) + baseGreen * themeRim);
-              outBlue = Math.round(outBlue * (1 - themeRim) + baseBlue * themeRim);
-              const pixel = (y * w + x) * 4;
-              data[pixel] = outRed;
-              data[pixel + 1] = outGreen;
-              data[pixel + 2] = outBlue;
-              data[pixel + 3] = 255;
-            }
-          }
-          renderCtx.putImageData(renderImage, 0, 0);
-          ctx.drawImage(renderCanvas, 0, 0, canvas.width, canvas.height);
-        }
-        if (!reduce) requestAnimationFrame(draw);
-      }
-      addEventListener('resize', resize, { passive: true });
-      resize(); draw();
-    })();
-  </script>
+  <script type="module" src="/src/ui.ts"></script>
+  <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
