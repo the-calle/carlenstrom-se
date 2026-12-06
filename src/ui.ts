@@ -134,9 +134,9 @@ const fieldCtx = pickerField.getContext("2d");
 if (!fieldCtx) throw new Error("Background color picker canvas is unavailable.");
 const colorContext = fieldCtx;
 
-let hue = Math.floor(Math.random() * 360);
-let saturation = 0.84;
-let brightness = 1;
+let hue = 0;
+let saturation = 0;
+let brightness = 0;
 
 function closeColorPicker() {
   if (pickerPopover.hidden || pickerPopover.classList.contains("is-closing")) return;
@@ -199,19 +199,28 @@ function applyPickedColor() {
   colorTrigger.setAttribute("aria-pressed", "true");
 }
 
-pickerHueSlider.value = String(hue);
-applyPickedColor();
+function randomizeColor() {
+  const red = Math.floor(Math.random() * 256) / 255;
+  const green = Math.floor(Math.random() * 256) / 255;
+  const blue = Math.floor(Math.random() * 256) / 255;
+  const maximum = Math.max(red, green, blue);
+  const minimum = Math.min(red, green, blue);
+  const chroma = maximum - minimum;
 
-randomColorTrigger.addEventListener("click", () => {
-  const currentHue = hue % 360;
-  const nextHue = Math.floor(Math.random() * 359);
-  hue = nextHue >= currentHue ? nextHue + 1 : nextHue;
-  saturation = 0.84;
-  brightness = 1;
+  hue = chroma === 0 ? 0
+    : maximum === red ? 60 * (((green - blue) / chroma) % 6)
+      : maximum === green ? 60 * ((blue - red) / chroma + 2)
+        : 60 * ((red - green) / chroma + 4);
+  if (hue < 0) hue += 360;
+  saturation = maximum === 0 ? 0 : chroma / maximum;
+  brightness = maximum;
   pickerHueSlider.value = String(hue);
   drawColorField();
   applyPickedColor();
-});
+}
+
+randomColorTrigger.addEventListener("click", randomizeColor);
+randomizeColor();
 
 function selectFieldPoint(event: PointerEvent) {
   const rect = pickerField.getBoundingClientRect();

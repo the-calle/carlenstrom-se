@@ -90,13 +90,13 @@
     </main>
     <div class="theme-picker" role="group" aria-label="Välj bakgrundsfärg">
       <button class="random-color" id="random-color-trigger" type="button" aria-label="Slumpa ny färg" title="Slumpa ny färg">
-        <svg class="random-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h1.5a3 3 0 0 1 2.55 1.42l4.9 7.16A3 3 0 0 0 13.5 14H14m-2-2 2 2-2 2M2 12h1.5a3 3 0 0 0 2.55-1.42l.9-1.31m2.1-3.07A3 3 0 0 1 11.5 5H14m-2-2 2 2-2 2" /></svg>
+        <svg class="random-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h2.5l7 8H14m-2-2 2 2-2 2M2 12h2.5l7-8H14m-2-2 2 2-2 2" /></svg>
       </button>
       <div class="custom-picker">
         <button class="custom-color" id="custom-color-trigger" type="button" aria-label="Välj egen bakgrundsfärg" aria-haspopup="dialog" aria-expanded="false" aria-pressed="false" title="Välj egen färg"></button>
         <div class="color-popover" id="color-popover" role="dialog" aria-label="Välj egen färg" hidden>
           <canvas id="color-field" width="400" height="264" aria-label="Färgyta: välj mättnad och ljusstyrka" tabindex="0"></canvas>
-          <input id="color-hue" type="range" min="0" max="360" value="14" aria-label="Färgnyans" />
+          <input id="color-hue" type="range" min="0" max="360" step="any" value="14" aria-label="Färgnyans" />
         </div>
       </div>
       <span class="theme-divider" aria-hidden="true"></span>
