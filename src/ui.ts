@@ -115,22 +115,17 @@ musicControl.addEventListener("click", async () => {
   }
 });
 
-const themes = {
-  cobalt: { ink: "#090b20", paper: "#f1f2ff", rgb: "70, 91, 255", hue: 210 },
-  chartreuse: { ink: "#10140a", paper: "#f5ffe8", rgb: "199, 244, 100", hue: 65 },
-  coral: { ink: "#160c0b", paper: "#fff7f4", rgb: "240, 107, 78", hue: 0 },
-  ice: { ink: "#0c1218", paper: "#f2f8fc", rgb: "199, 217, 232", hue: 180 }
-};
-
 const customTrigger = document.querySelector<HTMLButtonElement>("#custom-color-trigger");
+const randomTrigger = document.querySelector<HTMLButtonElement>("#random-color-trigger");
 const colorPopover = document.querySelector<HTMLDivElement>("#color-popover");
 const colorField = document.querySelector<HTMLCanvasElement>("#color-field");
 const hueSlider = document.querySelector<HTMLInputElement>("#color-hue");
 
-if (!customTrigger || !colorPopover || !colorField || !hueSlider) {
+if (!customTrigger || !randomTrigger || !colorPopover || !colorField || !hueSlider) {
   throw new Error("Background color controls could not be initialized.");
 }
 const colorTrigger = customTrigger;
+const randomColorTrigger = randomTrigger;
 const pickerPopover = colorPopover;
 const pickerField = colorField;
 const pickerHueSlider = hueSlider;
@@ -139,7 +134,7 @@ const fieldCtx = pickerField.getContext("2d");
 if (!fieldCtx) throw new Error("Background color picker canvas is unavailable.");
 const colorContext = fieldCtx;
 
-let hue = 14;
+let hue = Math.floor(Math.random() * 360);
 let saturation = 0.84;
 let brightness = 1;
 
@@ -201,9 +196,22 @@ function applyPickedColor() {
   root.style.setProperty("--orange", hex);
   root.style.setProperty("--liquid-rgb", rgb.join(", "));
   root.style.setProperty("--wayglim-hue", `${hue - 14}deg`);
-  document.querySelectorAll(".theme-dot").forEach(dot => dot.setAttribute("aria-pressed", "false"));
   colorTrigger.setAttribute("aria-pressed", "true");
 }
+
+pickerHueSlider.value = String(hue);
+applyPickedColor();
+
+randomColorTrigger.addEventListener("click", () => {
+  const currentHue = hue % 360;
+  const nextHue = Math.floor(Math.random() * 359);
+  hue = nextHue >= currentHue ? nextHue + 1 : nextHue;
+  saturation = 0.84;
+  brightness = 1;
+  pickerHueSlider.value = String(hue);
+  drawColorField();
+  applyPickedColor();
+});
 
 function selectFieldPoint(event: PointerEvent) {
   const rect = pickerField.getBoundingClientRect();
@@ -255,22 +263,4 @@ document.addEventListener("keydown", event => {
     closeColorPicker();
     colorTrigger.focus();
   }
-});
-
-document.querySelectorAll<HTMLButtonElement>(".theme-dot").forEach(button => {
-  button.addEventListener("click", () => {
-    const theme = themes[button.dataset.theme as keyof typeof themes];
-    if (!theme) return;
-    const root = document.documentElement;
-    root.style.setProperty("--ink", theme.ink);
-    root.style.setProperty("--paper", theme.paper);
-    root.style.setProperty("--orange", `rgb(${theme.rgb})`);
-    root.style.setProperty("--liquid-rgb", theme.rgb);
-    root.style.setProperty("--wayglim-hue", `${theme.hue}deg`);
-    root.style.colorScheme = "dark";
-    document.querySelectorAll(".theme-dot").forEach(dot => {
-      dot.setAttribute("aria-pressed", String(dot === button));
-    });
-    colorTrigger.setAttribute("aria-pressed", "false");
-  });
 });
