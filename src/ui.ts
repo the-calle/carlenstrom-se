@@ -1,46 +1,118 @@
-const musicButton = document.querySelector<HTMLButtonElement>("#music-toggle");
-const soundcloud = document.querySelector<HTMLIFrameElement>("#soundcloud-player");
+import { setWayglimAudioLevels } from "./components/WayglimBackground";
 
-if (!musicButton || !soundcloud) {
+const musicButton = document.querySelector<HTMLButtonElement>("#music-toggle");
+const musicAudio = document.querySelector<HTMLAudioElement>("#music-player");
+
+if (!musicButton || !musicAudio) {
   throw new Error("Music controls could not be initialized.");
 }
 const musicControl = musicButton;
-const soundcloudPlayer = soundcloud;
+const musicPlayer = musicAudio;
 const musicIcon = musicControl.querySelector("svg");
 if (!musicIcon) throw new Error("Music control icon could not be initialized.");
+const musicControlIcon = musicIcon;
 
 let musicPlaying = false;
+let audioContext: AudioContext | undefined;
+let analyser: AnalyserNode | undefined;
+let frequencyData: Uint8Array<ArrayBuffer> | undefined;
+let visualizerFrame: number | undefined;
+let bassLevel = 0;
+let bodyLevel = 0;
+let highLevel = 0;
 
-function soundcloudCommand(method: "play" | "pause") {
-  soundcloudPlayer.contentWindow?.postMessage(JSON.stringify({ method }), "https://w.soundcloud.com");
+function initializeAudioAnalysis() {
+  if (analyser) return;
+
+  audioContext = new AudioContext();
+  analyser = audioContext.createAnalyser();
+  analyser.fftSize = 2048;
+  analyser.smoothingTimeConstant = 0.72;
+  analyser.minDecibels = -82;
+  analyser.maxDecibels = -22;
+  frequencyData = new Uint8Array(analyser.frequencyBinCount);
+
+  const source = audioContext.createMediaElementSource(musicPlayer);
+  source.connect(analyser);
+  analyser.connect(audioContext.destination);
 }
 
-window.addEventListener("message", event => {
-  if (event.origin !== "https://w.soundcloud.com" || !musicPlaying) return;
-  let payload: unknown;
-  try {
-    payload = typeof event.data === "string" ? JSON.parse(event.data) : event.data;
-  } catch {
-    return;
+function averageBand(minFrequency: number, maxFrequency: number) {
+  if (!audioContext || !analyser || !frequencyData) return 0;
+  const binWidth = audioContext.sampleRate / analyser.fftSize;
+  const firstBin = Math.max(0, Math.floor(minFrequency / binWidth));
+  const lastBin = Math.min(frequencyData.length, Math.ceil(maxFrequency / binWidth));
+  let total = 0;
+  for (let bin = firstBin; bin < lastBin; bin += 1) {
+    const level = (frequencyData[bin] ?? 0) / 255;
+    total += level * level;
   }
-  if (typeof payload !== "object" || payload === null) return;
-  const firstEvent = Reflect.get(payload, "0");
-  if (
-    Reflect.get(payload, "event") === "finish" ||
-    (typeof firstEvent === "object" && firstEvent !== null && Reflect.get(firstEvent, "event") === "finish")
-  ) {
-    soundcloudCommand("play");
-  }
-});
+  return lastBin > firstBin ? Math.sqrt(total / (lastBin - firstBin)) : 0;
+}
 
-musicControl.addEventListener("click", () => {
-  soundcloudCommand(musicPlaying ? "pause" : "play");
-  musicPlaying = !musicPlaying;
-  musicControl.setAttribute("aria-pressed", String(musicPlaying));
-  musicControl.setAttribute("aria-label", musicPlaying ? "Pausa Meanwhile" : "Spela Meanwhile");
-  musicIcon.innerHTML = musicPlaying
+function clampLevel(value: number) {
+  return Math.min(1, Math.max(0, value));
+}
+
+function smoothLevel(current: number, target: number, attack: number, release: number) {
+  return current + (target - current) * (target > current ? attack : release);
+}
+
+function renderAudioResponse() {
+  visualizerFrame = undefined;
+
+  if (musicPlaying && analyser && frequencyData) analyser.getByteFrequencyData(frequencyData);
+  const bassTarget = musicPlaying ? clampLevel((averageBand(35, 150) - 0.07) * 3.2) : 0;
+  const bodyTarget = musicPlaying ? clampLevel((averageBand(150, 1500) - 0.035) * 4) : 0;
+  const highTarget = musicPlaying ? clampLevel((averageBand(2500, 10000) - 0.025) * 5) : 0;
+  bassLevel = smoothLevel(bassLevel, bassTarget, 0.34, 0.09);
+  bodyLevel = smoothLevel(bodyLevel, bodyTarget, 0.2, 0.07);
+  highLevel = smoothLevel(highLevel, highTarget, 0.24, 0.08);
+
+  setWayglimAudioLevels({ bass: bassLevel, body: bodyLevel, high: highLevel });
+
+  if (musicPlaying || bassLevel > 0.005 || bodyLevel > 0.005 || highLevel > 0.005) {
+    visualizerFrame = window.requestAnimationFrame(renderAudioResponse);
+  } else {
+    setWayglimAudioLevels({ bass: 0, body: 0, high: 0 });
+  }
+}
+
+function startAudioResponse() {
+  if (visualizerFrame === undefined) {
+    visualizerFrame = window.requestAnimationFrame(renderAudioResponse);
+  }
+}
+
+function updateMusicControl(playing: boolean) {
+  musicPlaying = playing;
+  musicControl.setAttribute("aria-pressed", String(playing));
+  musicControl.setAttribute("aria-label", playing ? "Pausa Testarossa" : "Spela Testarossa");
+  musicControlIcon.innerHTML = playing
     ? '<path d="M4 3h3v10H4zm5 0h3v10H9z"/>'
     : '<path d="M5 3.2c0-.5.55-.8.98-.54l7.1 4.3a.64.64 0 0 1 0 1.08l-7.1 4.3A.64.64 0 0 1 5 11.8z"/>';
+  startAudioResponse();
+}
+
+musicPlayer.addEventListener("play", () => updateMusicControl(true));
+musicPlayer.addEventListener("pause", () => updateMusicControl(false));
+musicPlayer.addEventListener("error", () => {
+  console.error("Could not load Testarossa.mp3.", musicPlayer.error);
+});
+
+musicControl.addEventListener("click", async () => {
+  if (!musicPlayer.paused) {
+    musicPlayer.pause();
+    return;
+  }
+
+  try {
+    initializeAudioAnalysis();
+    if (audioContext?.state === "suspended") await audioContext.resume();
+    await musicPlayer.play();
+  } catch (error) {
+    console.error("Could not start Testarossa playback and Wayglim audio response.", error);
+  }
 });
 
 const themes = {

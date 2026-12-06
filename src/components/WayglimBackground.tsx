@@ -85,13 +85,13 @@ const WAYGLIM_SETTINGS = {
     "formSize": 50,
     "formSpin": 0,
     "frameShape": "rect",
-    "glow": 42,
-    "grainAmount": 42,
+    "glow": 58,
+    "grainAmount": 58,
     "grainDistortion": 50,
     "grainEnabled": true,
     "grainDrift": 35,
     "grainScale": 78,
-    "grainSoftness": 30,
+    "grainSoftness": 20,
     "height": 50,
     "inset": 0,
     "lens": {
@@ -133,10 +133,10 @@ const WAYGLIM_SETTINGS = {
     },
     "position": 50,
     "refraction": 42,
-    "saturation": 86,
+    "saturation": 100,
     "secondaryMotion": 38,
     "shading": 0,
-    "softness": 62,
+    "softness": 54,
     "spectrum": "dusk",
     "speed": 3,
     "spread": 70,
@@ -147,6 +147,25 @@ const WAYGLIM_SETTINGS = {
   "respectReducedMotion": true,
   "startSeconds": 58.6716
 };
+
+const WAYGLIM_BASE_RIPPLE = {
+  wobble: WAYGLIM_SETTINGS.params.wobble,
+  secondaryMotion: WAYGLIM_SETTINGS.params.secondaryMotion,
+  refraction: WAYGLIM_SETTINGS.params.refraction
+};
+
+export type WayglimAudioLevels = {
+  bass: number;
+  body: number;
+  high: number;
+};
+
+export function setWayglimAudioLevels({ bass, body, high }: WayglimAudioLevels) {
+  const params = WAYGLIM_SETTINGS.params;
+  params.wobble = Math.min(100, WAYGLIM_BASE_RIPPLE.wobble + bass * 26 + body * 14);
+  params.secondaryMotion = Math.min(100, WAYGLIM_BASE_RIPPLE.secondaryMotion + bass * 34 + body * 18);
+  params.refraction = Math.min(100, WAYGLIM_BASE_RIPPLE.refraction + bass * 16 + body * 14 + high * 8);
+}
 
 const WAYGLIM_BACKGROUND = "rgb(5, 5, 10)";
 const WAYGLIM_ASPECT = 1.777778;
