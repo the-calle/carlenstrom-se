@@ -17,7 +17,11 @@
     body { background: var(--ink); color: var(--paper); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; overflow: hidden; }
     .scene { position: relative; isolation: isolate; min-height: 100svh; overflow: hidden; background: #05050a; }
     #wayglim-background-root { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; filter: hue-rotate(var(--wayglim-hue)) saturate(var(--wayglim-saturation)) brightness(var(--wayglim-brightness)); }
-    header { position: absolute; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 30px clamp(22px, 5vw, 76px); z-index: 2; }
+    header { position: absolute; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 32px; z-index: 2; }
+    .corner-link { color: rgba(255,247,240,.92); font-size: 12px; font-weight: 650; line-height: 1; letter-spacing: .16em; text-decoration: none; text-transform: uppercase; transition: color .2s ease, opacity .2s ease; }
+    .corner-link:hover { color: #fff; opacity: .72; }
+    .corner-link:focus-visible { outline: 2px solid var(--paper); outline-offset: 6px; }
+    .soundcloud-icon { display: block; width: 20px; height: 20px; fill: currentColor; }
     .wordmark { display: inline-flex; gap: 10px; align-items: center; color: var(--paper); text-decoration: none; font-size: 15px; letter-spacing: -.04em; font-weight: 720; }
     .mark { width: 23px; height: 23px; display: block; position: relative; }
     .mark::before, .mark::after { content: ""; position: absolute; background: var(--orange); border-radius: 100% 80% 75% 85%; }
@@ -43,7 +47,7 @@
     .button:hover { transform: translateY(-2px); background: #ff7047; }
     .button .arrow { font-size: 17px; line-height: 10px; }
     .work-link { color: var(--paper); font-size: 13px; text-decoration: none; border-bottom: 1px solid rgba(255,247,240,.4); padding-bottom: 4px; }
-    .theme-picker { position: absolute; z-index: 3; left: 50%; bottom: 25px; transform: translateX(-50%); display: flex; gap: 7px; align-items: center; padding: 6px 10px; border: 1px solid rgba(255,255,255,.13); border-radius: 999px; background: rgba(8,9,16,.82); box-shadow: 0 12px 40px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.06); backdrop-filter: blur(16px) saturate(140%); }
+    .theme-picker { position: absolute; z-index: 3; left: 50%; bottom: 25px; transform: translateX(-50%); display: flex; gap: 7px; align-items: center; padding: 6px 10px; }
     .theme-divider { width: 1px; height: 18px; margin: 0 2px; background: rgba(255,247,240,.3); }
     .music-toggle { display: inline-flex; min-height: 30px; align-items: center; gap: 7px; padding: 0 8px; color: rgba(255,247,240,.86); border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: 11px; font-weight: 550; cursor: pointer; white-space: nowrap; transition: color .2s ease, background .2s ease; }
     .music-toggle:hover { color: #fff; background: rgba(255,255,255,.08); }
@@ -68,7 +72,7 @@
     #color-hue::-webkit-slider-thumb { width: 15px; height: 15px; border: 2px solid white; border-radius: 50%; appearance: none; background: #171923; }
     #color-hue::-moz-range-thumb { width: 11px; height: 11px; border: 2px solid white; border-radius: 50%; background: #171923; }
     #color-hue:focus-visible { outline: 2px solid white; outline-offset: 4px; }
-    @media (max-width: 600px) { header { padding-top: 22px; } nav a:not(.contact) { display: none; } nav .contact { padding: 10px 14px; } main { padding: 80px 20px; } .intro { max-width: 330px; } .theme-picker { bottom: 19px; } }
+    @media (max-width: 600px) { header { padding: 24px; } nav a:not(.contact) { display: none; } nav .contact { padding: 10px 14px; } main { padding: 80px 20px; } .intro { max-width: 330px; } .theme-picker { bottom: 19px; } }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
       .hero, .headline-line, .headline-accent { animation: none; opacity: 1; transform: none; }
@@ -79,12 +83,12 @@
   <div class="scene">
     <div id="wayglim-background-root" aria-hidden="true"></div>
     <header>
+      <a class="corner-link" href="/" aria-label="CARL ENSTRÖM">CARL ENSTRÖM</a>
+      <a class="corner-link" href="https://soundcloud.com/thecalle" target="_blank" rel="noopener noreferrer" aria-label="Öppna thecalle på SoundCloud" title="SoundCloud">
+        <svg class="soundcloud-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.999 14.165c-.052 1.796-1.612 3.169-3.4 3.169h-8.18a.68.68 0 0 1-.675-.683V7.862a.747.747 0 0 1 .452-.724s.75-.513 2.333-.513a5.364 5.364 0 0 1 2.763.755 5.433 5.433 0 0 1 2.57 3.54c.282-.08.574-.121.868-.12.884 0 1.73.358 2.347.992s.948 1.49.922 2.373ZM10.721 8.421c.247 2.98.427 5.697 0 8.672a.264.264 0 0 1-.53 0c-.395-2.946-.22-5.718 0-8.672a.264.264 0 0 1 .53 0ZM9.072 9.448c.285 2.659.37 4.986-.006 7.655a.277.277 0 0 1-.55 0c-.331-2.63-.256-5.02 0-7.655a.277.277 0 0 1 .556 0Zm-1.663-.257c.27 2.726.39 5.171 0 7.904a.266.266 0 0 1-.532 0c-.38-2.69-.257-5.21 0-7.904a.266.266 0 0 1 .532 0Zm-1.647.77a26.108 26.108 0 0 1-.008 7.147.272.272 0 0 1-.542 0 27.955 27.955 0 0 1 0-7.147.275.275 0 0 1 .55 0Zm-1.67 1.769c.421 1.865.228 3.5-.029 5.388a.257.257 0 0 1-.514 0c-.21-1.858-.398-3.549 0-5.389a.272.272 0 0 1 .543 0Zm-1.655-.273c.388 1.897.26 3.508-.01 5.412-.026.28-.514.283-.54 0-.244-1.878-.347-3.54-.01-5.412a.283.283 0 0 1 .56 0Zm-1.668.911c.4 1.268.257 2.292-.026 3.572a.257.257 0 0 1-.514 0c-.241-1.262-.354-2.312-.023-3.572a.283.283 0 0 1 .563 0Z" /></svg>
+      </a>
     </header>
-    <main id="top">
-      <section class="hero" aria-labelledby="headline">
-        <h1 id="headline"><span class="headline-line headline-accent">Something is</span><br /><span class="headline-line headline-accent">awakening.</span></h1>
-      </section>
-    </main>
+    <main id="top" aria-label="Bakgrundsanimation"></main>
     <div class="theme-picker" role="group" aria-label="Välj bakgrundsfärg">
       <button class="random-color" id="random-color-trigger" type="button" aria-label="Slumpa ny färg" title="Slumpa ny färg">
         <svg class="random-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10.59 9.17-5.18-5.18L4 5.41l5.17 5.17 1.42-1.41ZM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5Zm-.33 10.83-1.41 1.41 3.78 3.76L14.5 22H20v-5.5l-2.04 2.04-3.79-3.71Z" /></svg>
