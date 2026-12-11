@@ -36,6 +36,21 @@ function initializeAudioAnalysis() {
   analyser.connect(audioContext.destination);
 }
 
+async function startMusicWithAudioResponse() {
+  initializeAudioAnalysis();
+  const contextReady = audioContext?.state === "suspended"
+    ? audioContext.resume()
+    : Promise.resolve();
+  const playback = musicPlayer.play();
+
+  try {
+    await Promise.all([contextReady, playback]);
+  } catch (error) {
+    if (audioContext?.state !== "running" && !musicPlayer.paused) musicPlayer.pause();
+    throw error;
+  }
+}
+
 function averageBand(minFrequency: number, maxFrequency: number) {
   if (!audioContext || !analyser || !frequencyData) return 0;
   const binWidth = audioContext.sampleRate / analyser.fftSize;
@@ -97,6 +112,22 @@ musicPlayer.addEventListener("error", () => {
   console.error("Could not load Testarossa.mp3.", musicPlayer.error);
 });
 
+function attemptAutomaticPlayback() {
+  void startMusicWithAudioResponse().catch(error => {
+    if (error instanceof DOMException && error.name === "NotAllowedError") return;
+    console.error("Could not start Testarossa automatically.", error);
+  });
+}
+
+function retryAutomaticPlayback(event: PointerEvent) {
+  if (event.target instanceof Node && musicControl.contains(event.target)) return;
+  document.removeEventListener("pointerdown", retryAutomaticPlayback);
+  attemptAutomaticPlayback();
+}
+
+document.addEventListener("pointerdown", retryAutomaticPlayback);
+attemptAutomaticPlayback();
+
 musicControl.addEventListener("click", async () => {
   if (!musicPlayer.paused) {
     musicPlayer.pause();
@@ -104,9 +135,7 @@ musicControl.addEventListener("click", async () => {
   }
 
   try {
-    initializeAudioAnalysis();
-    if (audioContext?.state === "suspended") await audioContext.resume();
-    await musicPlayer.play();
+    await startMusicWithAudioResponse();
   } catch (error) {
     console.error("Could not start Testarossa playback and Wayglim audio response.", error);
   }
