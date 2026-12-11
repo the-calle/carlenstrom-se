@@ -128,7 +128,7 @@ function retryAutomaticPlayback(event: PointerEvent) {
 document.addEventListener("pointerdown", retryAutomaticPlayback);
 attemptAutomaticPlayback();
 
-musicControl.addEventListener("click", async () => {
+async function toggleMusic() {
   if (!musicPlayer.paused) {
     musicPlayer.pause();
     return;
@@ -139,6 +139,20 @@ musicControl.addEventListener("click", async () => {
   } catch (error) {
     console.error("Could not start Testarossa playback and Wayglim audio response.", error);
   }
+}
+
+musicControl.addEventListener("click", () => {
+  void toggleMusic();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.code !== "Space" || event.repeat || event.isComposing
+    || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.target instanceof Element
+    && event.target.closest("button, a, input, select, textarea, [contenteditable]:not([contenteditable='false'])")) return;
+
+  event.preventDefault();
+  void toggleMusic();
 });
 
 const customTrigger = document.querySelector<HTMLButtonElement>("#custom-color-trigger");
